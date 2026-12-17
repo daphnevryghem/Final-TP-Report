@@ -189,14 +189,15 @@
 \newcommand{\hyphead}[1]{\textcolor{white}{\bfseries #1}}
 \newcommand{\placeholder}[1]{\textit{\textcolor{Muted}{[Insert #1.]}}}
 
-% Results: solution strip follows the current objective.
-% Label and lightbulb remain yellow.
+% Results: solution boxes take a light tint of the current objective, with
+% the side rule in a lighter shade of the same colour. The OUR SOLUTION
+% label and lightbulb stay in the same yellow (Highlight) everywhere.
 \NewDocumentEnvironment{solutionbox}{m}{%
   \setapprefwhere{#1}%
   \Needspace{10\baselineskip}%
   \begin{tcolorbox}[
-    reportbox,breakable,colback=LCPaper,
-    borderline west={3pt}{0pt}{Objective}]
+    reportbox,breakable,colback=Objective!13!white,
+    borderline west={3pt}{0pt}{Objective!50!white}]
   \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
   \smallskip
   \textcolor{Ink}{\Large\bfseries #1}\par
@@ -218,8 +219,8 @@
 \newcommand{\minisolution}[2]{%
   \setapprefwhere{#1}%
   \begin{tcolorbox}[
-    reportbox,unbreakable,colback=LCPaper,
-    borderline west={3pt}{0pt}{Objective}]
+    reportbox,unbreakable,colback=Objective!13!white,
+    borderline west={3pt}{0pt}{Objective!50!white}]
   \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
   \smallskip
   \textcolor{Ink}{\large\bfseries #1}\par
@@ -291,7 +292,7 @@
   {\small\textbf{Proposed target audience:} #2\par
   {\color{LCDeep}#3\par}}
   \smallskip\noindent
-  \textcolor{LCDeep!35!white}{\rule{\linewidth}{.4pt}}\par\smallskip
+  \textcolor{Objective!45!white}{\rule{\linewidth}{.4pt}}\par\smallskip
 }
 \newcommand{\solutionreturn}[2]{\hyperlink{solution:#1}{\textcolor{LCDeep}{#2}}\nobreak\hspace{.25em}{\footnotesize(p.\,\pageref*{solution:#1})}}
 % Short clickable link to a solution box, e.g. in tables.
