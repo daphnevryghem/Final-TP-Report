@@ -40,7 +40,7 @@
 }
 \newcommand{\keyfigure}[2]{%
   \begin{minipage}[t]{\linewidth}
-    \color{LCDeep}{\fontsize{25}{27}\selectfont\bfseries #1\par}
+    \color{ObjectiveInk}{\fontsize{25}{27}\selectfont\bfseries #1\par}
     \vspace{2pt}\color{Highlight}\rule{\linewidth}{1pt}\par
     \color{Ink}\small #2
   \end{minipage}
@@ -190,14 +190,14 @@
 \newcommand{\placeholder}[1]{\textit{\textcolor{Muted}{[Insert #1.]}}}
 
 % Results: solution boxes take a light tint of the current objective, with
-% the side rule in a lighter shade of the same colour. The OUR SOLUTION
+% the side stripe in the full objective colour. The OUR SOLUTION
 % label and lightbulb stay in the same yellow (Highlight) everywhere.
 \NewDocumentEnvironment{solutionbox}{m}{%
   \setapprefwhere{#1}%
   \Needspace{10\baselineskip}%
   \begin{tcolorbox}[
     reportbox,breakable,colback=Objective!13!white,
-    borderline west={3pt}{0pt}{Objective!50!white}]
+    borderline west={3pt}{0pt}{Objective}]
   \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
   \smallskip
   \textcolor{Ink}{\Large\bfseries #1}\par
@@ -220,7 +220,7 @@
   \setapprefwhere{#1}%
   \begin{tcolorbox}[
     reportbox,unbreakable,colback=Objective!13!white,
-    borderline west={3pt}{0pt}{Objective!50!white}]
+    borderline west={3pt}{0pt}{Objective}]
   \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
   \smallskip
   \textcolor{Ink}{\large\bfseries #1}\par
@@ -271,7 +271,7 @@
       \noexpand\protected@write\noexpand\@auxout{}{%
         \string\apprefsource{#2}{\appsrc@id}{\unexpanded\expandafter{\appsrc@where}}}}%
   \expandafter\endgroup\appsrc@do
-  \hyperref[#2]{\textcolor{LCDeep}{#3}}%
+  \hyperref[#2]{\textcolor{ObjectiveInk}{#3}}%
   \IfBooleanF{#1}{\nobreak\hspace{.25em}{\footnotesize(p.\,\pageref*{#2})}}%
 }
 \newcommand{\setapprefwhere}[1]{\def\appref@where{#1}}
@@ -290,7 +290,7 @@
 \newcommand{\solutionmeta}[3]{%
   \phantomsection\hypertarget{solution:#1}{}\label{solution:#1}\par\smallskip
   {\small\textbf{Proposed target audience:} #2\par
-  {\color{LCDeep}#3\par}}
+  {\color{ObjectiveInk}#3\par}}
   \smallskip\noindent
   \textcolor{Objective!45!white}{\rule{\linewidth}{.4pt}}\par\smallskip
 }
