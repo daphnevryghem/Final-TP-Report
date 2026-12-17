@@ -1,0 +1,410 @@
+
+\begin{figure}[H]
+\centering
+\begingroup
+
+\providecommand{\LCThree}{LC\textsuperscript{3}}
+
+% Exact same objective colours as Figure 3
+\definecolor{TP4Blue}{HTML}{2D5262}
+\definecolor{TP4Green}{HTML}{4F7147}
+\definecolor{TP4Brown}{HTML}{927044}
+
+% Supporting background colours
+\definecolor{TP4BlueLight}{HTML}{E6EBED}
+\definecolor{TP4GreenLight}{HTML}{EAF0E9}
+\definecolor{TP4BrownLight}{HTML}{F2EEE9}
+
+% General report colours
+\definecolor{TP4Teal}{HTML}{005662}
+\definecolor{TP4Ink}{HTML}{20282A}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    x=1mm,y=-1mm,
+    every node/.style={
+        outer sep=0pt,
+        inner sep=0pt,
+        align=left
+    },
+    font=\normalfont\fontsize{8}{9.5}\selectfont,
+
+    % Typography
+    columnhead/.style={
+        anchor=west,
+        text=TP4Teal,
+        font=\normalfont\bfseries\fontsize{9}{10.5}\selectfont
+    },
+    lever/.style={
+        anchor=west,
+        font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont
+    },
+    concept/.style={
+        anchor=west,
+        text=TP4Ink,
+        text width=64mm
+    },
+    audience/.style={
+        anchor=west,
+        text=TP4Ink,
+        text width=52mm,
+        font=\normalfont\fontsize{7.8}{9.2}\selectfont
+    },
+    objective/.style={
+        anchor=west,
+        text=white,
+        text width=34mm,
+        font=\normalfont\bfseries\fontsize{9.5}{11}\selectfont
+    },
+    objectiveid/.style={
+        anchor=west,
+        text=white,
+        font=\normalfont\bfseries\fontsize{7.5}{9}\selectfont
+    },
+    separator/.style={
+        draw=white,
+        line width=.45pt
+    },
+
+    % Certification: certificate with ribbon
+    pics/tp4certificate/.style={code={
+        \draw[rounded corners=.15mm]
+            (-1.2,-1.5) rectangle (1.2,.8);
+        \draw (-.65,-.35)--(-.15,.15)--(.7,-.8);
+        \draw (-.65,.8)--(-.65,1.65)
+            --(0,1.25)--(.65,1.65)--(.65,.8);
+    }},
+
+    % Production instructions: clipboard
+    pics/tp4clipboard/.style={code={
+        \draw (-1.1,-1.2) rectangle (1.1,1.45);
+        \draw (-.5,-1.6) rectangle (.5,-.9);
+        \draw (-.65,-.3)--(.65,-.3)
+            (-.65,.3)--(.65,.3)
+            (-.65,.9)--(.4,.9);
+    }},
+
+    % Certified-block signage: sign with checkmark
+    pics/tp4sign/.style={code={
+        \draw[rounded corners=.15mm]
+            (-1.5,-1.25) rectangle (1.5,.85);
+        \draw (-.7,-.2)--(-.15,.35)--(.75,-.65);
+        \draw (0,.85)--(0,1.65);
+    }},
+
+    % Educational materials: open book
+    pics/tp4book/.style={code={
+        \draw (0,-.9)--(-1.5,-1.35)
+            --(-1.5,1.1)--(0,1.55)
+            --(1.5,1.1)--(1.5,-1.35)--cycle;
+        \draw (0,-.9)--(0,1.55);
+    }},
+
+    % Mason Day: group of people
+    pics/tp4people/.style={code={
+        \draw (-.85,-.9) circle[radius=.55mm];
+        \draw (.85,-.9) circle[radius=.55mm];
+        \draw (-1.7,1.3)
+            ..controls(-1.7,-.25) and(-.1,-.25)
+            ..(-.1,1.3);
+        \draw (.1,1.3)
+            ..controls(.1,-.25) and(1.7,-.25)
+            ..(1.7,1.3);
+    }},
+
+    % Quality ambassadors: megaphone
+    pics/tp4megaphone/.style={code={
+        \draw (-1.5,-.45)--(-.5,-.45)
+            --(1.1,-1.4)--(1.1,1.15)
+            --(-.5,.3)--(-1.5,.3)--cycle;
+        \draw (-.8,.3)--(-.5,1.55)
+            --(.2,1.55)--(-.05,.5);
+        \draw (1.5,-.7)--(1.9,-1)
+            (1.5,0)--(2,0)
+            (1.5,.7)--(1.9,1);
+    }},
+
+    % Elsie: friendly mascot symbol
+    pics/tp4smile/.style={code={
+        \draw (0,0) circle[radius=1.45mm];
+        \fill (-.5,-.4) circle[radius=.12mm];
+        \fill (.5,-.4) circle[radius=.12mm];
+        \draw (-.7,.35)
+            ..controls(-.2,1.05) and(.2,1.05)
+            ..(.7,.35);
+    }},
+
+    % Cement packaging: cement bag
+    pics/tp4bag/.style={code={
+        \draw (-.95,-1.4)--(.95,-1.4)
+            --(1.4,1.45)--(-1.4,1.45)--cycle;
+        \draw (-1.1,-.5)--(1.1,-.5);
+        \draw (-1.2,.4)--(1.2,.4);
+    }},
+
+    % Billboards
+    pics/tp4board/.style={code={
+        \draw (-1.6,-1.3) rectangle (1.6,.75);
+        \draw (-.95,.75)--(-.95,1.65)
+            (.95,.75)--(.95,1.65);
+    }},
+
+    % Community competition: trophy
+    pics/tp4trophy/.style={code={
+        \draw (-.85,-1.4)--(.85,-1.4)
+            --(.7,-.2)
+            ..controls(.5,.65) and(-.5,.65)
+            ..(-.7,-.2)--cycle;
+        \draw (-.85,-1.1)--(-1.55,-1.1)
+            ..controls(-1.55,0) and(-1.1,.15)
+            ..(-.65,.15);
+        \draw (.85,-1.1)--(1.55,-1.1)
+            ..controls(1.55,0) and(1.1,.15)
+            ..(.65,.15);
+        \draw (0,.5)--(0,1.4);
+        \draw (-.9,1.4)--(.9,1.4);
+    }},
+
+    % Cultural events: music
+    pics/tp4music/.style={code={
+        \draw (-.7,.8)--(-.7,-1.1)
+            --(1.2,-1.65)--(1.2,.3);
+        \draw (-.7,-.55)--(1.2,-1.1);
+        \draw (-1.2,1)
+            ellipse[x radius=.5mm,y radius=.35mm];
+        \draw (.7,.5)
+            ellipse[x radius=.5mm,y radius=.35mm];
+    }},
+
+    % Golden ticket campaign
+    pics/tp4ticket/.style={code={
+        \draw (-1.5,-1)--(1.5,-1)--(1.5,-.35)
+            ..controls(.7,-.35) and(.7,.35)
+            ..(1.5,.35)
+            --(1.5,1)--(-1.5,1)--(-1.5,.35)
+            ..controls(-.7,.35) and(-.7,-.35)
+            ..(-1.5,-.35)--cycle;
+        \draw[dash pattern=on .3mm off .3mm]
+            (.4,-.8)--(.4,.8);
+    }},
+
+    % Loyalty programme: rewards
+    pics/tp4gift/.style={code={
+        \draw (-1.2,-.2) rectangle (1.2,1.5);
+        \draw (-1.5,-.8) rectangle (1.5,-.2);
+        \draw (0,-.8)--(0,1.5);
+        \draw (0,-.8)
+            ..controls(-2,-2.4) and(-1.7,-.2)
+            ..(0,-.8);
+        \draw (0,-.8)
+            ..controls(2,-2.4) and(1.7,-.2)
+            ..(0,-.8);
+    }}
+]
+
+% ==================================================
+% COLUMN HEADINGS
+% ==================================================
+
+\node[columnhead] at (1,2) {Objective};
+\node[columnhead] at (40,2)
+    {Action lever and our solutions};
+\node[columnhead] at (114,2) {Primary audience};
+
+\draw[TP4Teal,line width=.65pt] (0,5)--(168,5);
+
+% ==================================================
+% OBJECTIVE 1 — DARK BLUE
+% ==================================================
+
+\begin{scope}
+    \clip[rounded corners=.8mm]
+        (0,8) rectangle (168,55);
+    \path[fill=TP4BlueLight]
+        (0,8) rectangle (168,55);
+    \path[fill=TP4Blue]
+        (0,8) rectangle (37,55);
+\end{scope}
+
+\node[objectiveid] at (2.5,23) {OBJECTIVE 1};
+\node[objective] at (2.5,34)
+    {Create a market\\for quality blocks};
+
+% Action lever 1
+\node[lever,text=TP4Blue] at (40,11.5)
+    {Making quality achievable and visible};
+
+\node[concept] at (46,17) {Certification support};
+\node[audience] at (114,17) {Block-makers};
+
+\node[concept] at (46,22.5) {Production instructions};
+\node[audience] at (114,22.5) {Block-makers};
+
+\node[concept] at (46,28) {Certified-block signage};
+\node[audience] at (114,28) {Masons, homeowners};
+
+\draw[separator] (40,19.75)--(166,19.75);
+\draw[separator] (40,25.25)--(166,25.25);
+\draw[separator] (40,31.5)--(166,31.5);
+
+% Action lever 2
+\node[lever,text=TP4Blue] at (40,35)
+    {Turning verified quality into customer demand};
+
+\node[concept] at (46,40.5) {Educational materials};
+\node[audience] at (114,40.5) {Masons, homeowners};
+
+\node[concept] at (46,46) {Mason Day};
+\node[audience] at (114,46) {Masons};
+
+\node[concept] at (46,51.5) {Quality ambassadors};
+\node[audience] at (114,51.5) {Masons, homeowners};
+
+\draw[separator] (40,43.25)--(166,43.25);
+\draw[separator] (40,48.75)--(166,48.75);
+
+% Audience column divider
+\draw[TP4Blue!30,line width=.35pt]
+    (111,14.5)--(111,30.5)
+    (111,38)--(111,54);
+
+% Objective 1 icons
+\foreach \yy/\sym in {
+    17/tp4certificate,
+    22.5/tp4clipboard,
+    28/tp4sign,
+    40.5/tp4book,
+    46/tp4people,
+    51.5/tp4megaphone
+}{
+    \pic[color=TP4Blue,line width=.45pt,
+        line join=round,line cap=round]
+        at (42.5,\yy) {\sym};
+}
+
+% ==================================================
+% OBJECTIVE 2 — GREEN
+% ==================================================
+
+\begin{scope}
+    \clip[rounded corners=.8mm]
+        (0,57) rectangle (168,114);
+    \path[fill=TP4GreenLight]
+        (0,57) rectangle (168,114);
+    \path[fill=TP4Green]
+        (0,57) rectangle (37,114);
+\end{scope}
+
+\node[objectiveid] at (2.5,75) {OBJECTIVE 2};
+\node[objective] at (2.5,88)
+    {Build awareness\\and encourage\\trial of \LCThree{}};
+
+% Action lever 3
+\node[lever,text=TP4Green] at (40,60.5)
+    {Making \LCThree{} recognisable};
+
+\node[concept] at (46,67) {Elsie};
+\node[audience] at (114,67)
+    {Retailers, block-makers,\\masons, homeowners};
+
+\node[concept] at (46,74) {Cement packaging};
+\node[audience] at (114,74)
+    {Retailers, block-makers};
+
+\draw[separator] (40,71)--(166,71);
+\draw[separator] (40,77.5)--(166,77.5);
+
+% Action lever 4
+\node[lever,text=TP4Green] at (40,81)
+    {Bringing \LCThree{} into everyday life};
+
+\node[concept] at (46,86.5) {Billboards};
+\node[audience] at (114,86.5)
+    {Prospective homeowners};
+
+\node[concept] at (46,92.5) {Community competition};
+\node[audience] at (114,92.5)
+    {Communities, block-makers, masons};
+
+\node[concept] at (46,98.5) {Cultural events};
+\node[audience] at (114,98.5)
+    {Prospective homeowners, diaspora};
+
+\draw[separator] (40,89.5)--(166,89.5);
+\draw[separator] (40,95.5)--(166,95.5);
+\draw[separator] (40,102)--(166,102);
+
+% Action lever 5
+\node[lever,text=TP4Green] at (40,105.5)
+    {Giving block-makers a reason to try \LCThree{}};
+
+\node[concept] at (46,111) {Golden ticket campaign};
+\node[audience] at (114,111)
+    {First-time \LCThree{} block-makers};
+
+% Audience column divider
+\draw[TP4Green!30,line width=.35pt]
+    (111,63.5)--(111,76.5)
+    (111,84)--(111,101)
+    (111,108.5)--(111,113);
+
+% Objective 2 icons
+\foreach \yy/\sym in {
+    67/tp4smile,
+    74/tp4bag,
+    86.5/tp4board,
+    92.5/tp4trophy,
+    98.5/tp4music,
+    111/tp4ticket
+}{
+    \pic[color=TP4Green,line width=.45pt,
+        line join=round,line cap=round]
+        at (42.5,\yy) {\sym};
+}
+
+% ==================================================
+% OBJECTIVE 3 — BROWN
+% ==================================================
+
+\begin{scope}
+    \clip[rounded corners=.8mm]
+        (0,116) rectangle (168,136);
+    \path[fill=TP4BrownLight]
+        (0,116) rectangle (168,136);
+    \path[fill=TP4Brown]
+        (0,116) rectangle (37,136);
+\end{scope}
+
+\node[objectiveid] at (2.5,120.5) {OBJECTIVE 3};
+\node[objective] at (2.5,129)
+    {Encourage \LCThree{}\\repeat purchases};
+
+% Action lever 6
+\node[lever,text=TP4Brown] at (40,121)
+    {Rewarding continued use};
+
+\node[concept] at (46,128)
+    {Producer-led loyalty programme};
+
+\node[audience] at (114,128)
+    {Existing \LCThree{} block-makers};
+
+\draw[TP4Brown!30,line width=.35pt]
+    (111,124.5)--(111,131.5);
+
+\pic[color=TP4Brown,line width=.45pt,
+    line join=round,line cap=round]
+    at (42.5,128) {tp4gift};
+
+\end{tikzpicture}
+\end{adjustbox}
+
+\caption[Overview of the proposed solutions]
+{Overview of the proposed solutions, organised by
+objective and action lever, and their primary audiences.}
+
+\label{fig:report structure}
+
+\endgroup
+\end{figure}
+

@@ -1,0 +1,296 @@
+% Reusable editorial components. Use \linewidth rather than \textwidth inside columns.
+\newenvironment{twocoltext}{\begin{multicols}{2}\raggedcolumns}{\end{multicols}}
+\newcommand{\sectionintro}[1]{{\large\color{LCDeep}#1\par}\smallskip}
+
+% Select the color for the current objective.
+\newcommand{\objectivecontext}[1]{%
+  \ifnum#1=1
+    \colorlet{Objective}{ObjOne}%
+    \colorlet{ObjectiveInk}{ObjOne}%
+  \else\ifnum#1=2
+    \colorlet{Objective}{ObjTwo}%
+    \colorlet{ObjectiveInk}{ObjTwo}%
+  \else
+    \colorlet{Objective}{ObjThree}%
+    \colorlet{ObjectiveInk}{ObjThreeInk}%
+  \fi\fi
+}
+
+\newcommand{\objectiveheading}[3]{% number, title, label
+  \Needspace{7\baselineskip}%
+  \objectivecontext{#1}%
+  \refstepcounter{subsection}\label{#3}%
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#2}%
+  \begin{tcolorbox}[
+    enhanced,unbreakable,boxrule=0pt,arc=0pt,outer arc=0pt,
+    colback=Objective!8!white,
+    borderline west={2.5pt}{0pt}{Objective},
+    left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,
+    before skip=10pt,after skip=8pt]
+    {\color{ObjectiveInk}\bfseries\small OBJECTIVE #1\par}
+    \vspace{2pt}%
+    {\color{ObjectiveInk}\bfseries\fontsize{17}{19}\selectfont #2\par}
+  \end{tcolorbox}%
+}
+
+\newcommand{\leverheading}[2]{%
+  \par\vspace{4pt}\noindent
+  {\small\bfseries\color{ObjectiveInk}ACTION LEVER #1}\par
+  {\Large\bfseries\color{ObjectiveInk}#2}\par\smallskip
+}
+\newcommand{\keyfigure}[2]{%
+  \begin{minipage}[t]{\linewidth}
+    \color{LCDeep}{\fontsize{25}{27}\selectfont\bfseries #1\par}
+    \vspace{2pt}\color{Highlight}\rule{\linewidth}{1pt}\par
+    \color{Ink}\small #2
+  \end{minipage}
+}
+\newcommand{\statrow}[6]{%
+  \par\noindent
+  \begin{minipage}[t]{.31\linewidth}\keyfigure{#1}{#2}\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.31\linewidth}\keyfigure{#3}{#4}\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.31\linewidth}\keyfigure{#5}{#6}\end{minipage}
+  \par\smallskip
+}
+\newcommand{\statblock}[2]{%
+  \begin{tcolorbox}[
+    colback=LCPale,colframe=LCPale,boxrule=0pt,arc=0pt,
+    left=2mm,right=2mm,top=1mm,bottom=1mm]
+    \textcolor{LCDeep}{\LARGE\bfseries #1}\par
+    \small #2
+  \end{tcolorbox}
+}
+\newcommand{\statwithtext}[3]{%
+  \par\noindent
+  \begin{minipage}[t]{.27\linewidth}\keyfigure{#1}{#2}\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.69\linewidth}#3\end{minipage}
+  \par
+}
+
+\tcbset{
+  reportbox/.style={
+    enhanced,breakable,boxrule=0pt,arc=0pt,outer arc=0pt,
+    left=3mm,right=3mm,top=2.2mm,bottom=2.2mm,
+    before skip=10pt,after skip=10pt,
+    before upper={\RaggedRight},parbox=true
+  }
+}
+
+\NewDocumentEnvironment{insightbox}{O{Key insight}}{%
+  \begin{tcolorbox}[
+    reportbox,colback=Highlight!9!white,
+    borderline west={2pt}{0pt}{Highlight}]
+  \textcolor{LCDeep}{\bfseries\small\MakeUppercase{#1}}\par\smallskip
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{validationbox}{O{To be validated}}{%
+  \begin{tcolorbox}[
+    reportbox,colback=Objective!9!white,
+    borderline west={2pt}{0pt}{Objective}]
+  \textcolor{ObjectiveInk}{\bfseries\small\MakeUppercase{#1}}\par\smallskip
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{distinctionbox}{O{Important distinction}}{%
+  \begin{tcolorbox}[
+    reportbox,colback=Highlight!12!white,
+    borderline west={2pt}{0pt}{Highlight}]
+  \textcolor{ObjThreeInk}{\bfseries\small\MakeUppercase{#1}}\par\smallskip
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{partnerbox}{O{Connection to Swisscontact}}{%
+  \begin{tcolorbox}[
+    reportbox,colback=LCPaper,
+    borderline west={2pt}{0pt}{LCMid}]
+  \textcolor{LCMid}{\bfseries\small\MakeUppercase{#1}}\par\smallskip
+}{\end{tcolorbox}}
+
+% Image placeholders compile even before the team adds a file.
+\newcommand{\safeimage}[2][]{%
+  \IfFileExists{#2}{%
+    \includegraphics[#1]{#2}%
+  }{%
+    \fbox{\parbox[c][35mm][c]{.85\linewidth}{%
+      \centering\small Add image\\\texttt{\detokenize{#2}}}}%
+  }%
+}
+
+% Optional max height, file, short caption, full caption, label; non-floating.
+\NewDocumentCommand{\fullwidthfigure}{O{75mm} m m m m}{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \safeimage[width=\linewidth,height=#1,keepaspectratio]{#2}
+    \captionof{figure}[#3]{#4}\label{#5}
+  \end{minipage}
+  \par\smallskip
+}
+
+% Image/text component: optional fraction, image, short caption, full caption,
+% label, and prose.
+\NewDocumentCommand{\imageandtext}{O{.44} m m m m +m}{%
+  \par\smallskip\noindent
+  \begin{minipage}[t]{#1\linewidth}
+    \vspace{0pt}\centering
+    \safeimage[width=\linewidth,height=65mm,keepaspectratio]{#2}
+    \captionof{figure}[#3]{#4}\label{#5}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-#1\linewidth-5mm\relax}
+    \vspace{0pt}#6
+  \end{minipage}
+  \par\smallskip
+}
+
+% One gallery uses two or three equal-width cards.
+\newcommand{\conceptcard}[5]{%
+  \begin{minipage}[t]{\linewidth}
+    \vspace{0pt}\centering
+    \safeimage[width=\linewidth,height=47mm,keepaspectratio]{#1}
+    \captionof{figure}[#2]{#3}\label{#4}
+    \par\RaggedRight\color{ObjectiveInk}\bfseries #2
+    \par\normalfont\color{Ink}#5
+  \end{minipage}
+}
+\newcommand{\conceptgallery}[2]{%
+  \par\smallskip\noindent
+  \begin{minipage}[t]{.485\linewidth}#1\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.485\linewidth}#2\end{minipage}
+  \par\smallskip
+}
+\newcommand{\conceptgallerythree}[3]{%
+  \par\smallskip\noindent
+  \begin{minipage}[t]{.31\linewidth}#1\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.31\linewidth}#2\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.31\linewidth}#3\end{minipage}
+  \par\smallskip
+}
+
+\newcommand{\analysisblock}[2]{%
+  \begin{minipage}[t]{\linewidth}
+    \color{LCMid}\rule{\linewidth}{.7pt}\par
+    \textcolor{LCDeep}{\bfseries #1}\par
+    \color{Ink}#2
+  \end{minipage}
+}
+\newcommand{\analysispair}[4]{%
+  \par\noindent
+  \begin{minipage}[t]{.485\linewidth}\analysisblock{#1}{#2}\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.485\linewidth}\analysisblock{#3}{#4}\end{minipage}
+  \par\smallskip
+}
+\newcommand{\tablehead}[1]{\textcolor{LCDeep}{\bfseries #1}}
+\newcommand{\hyphead}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\placeholder}[1]{\textit{\textcolor{Muted}{[Insert #1.]}}}
+
+% Results: solution strip follows the current objective.
+% Label and lightbulb remain yellow.
+\NewDocumentEnvironment{solutionbox}{m}{%
+  \Needspace{10\baselineskip}%
+  \begin{tcolorbox}[
+    reportbox,breakable,colback=LCPaper,
+    borderline west={3pt}{0pt}{Objective}]
+  \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
+  \smallskip
+  \textcolor{Ink}{\Large\bfseries #1}\par
+  \smallskip\color{Ink}
+}{\end{tcolorbox}}
+
+\newcommand{\solutionimage}[2]{%
+  \par\smallskip\noindent
+  \begin{minipage}[t]{0.46\linewidth}
+    \vspace{0pt}\centering #1
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.50\linewidth}
+    \vspace{0pt}\RaggedRight #2
+  \end{minipage}%
+  \par\smallskip
+}
+
+\newcommand{\minisolution}[2]{%
+  \begin{tcolorbox}[
+    reportbox,unbreakable,colback=LCPaper,
+    borderline west={3pt}{0pt}{Objective}]
+  \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
+  \smallskip
+  \textcolor{Ink}{\large\bfseries #1}\par
+  \smallskip\color{Ink}#2
+  \end{tcolorbox}
+}
+\newcommand{\minisolutionpair}[4]{%
+  \par\medskip\noindent
+  \begin{minipage}[t]{.485\linewidth}\minisolution{#1}{#2}\end{minipage}
+  \hfill
+  \begin{minipage}[t]{.485\linewidth}\minisolution{#3}{#4}\end{minipage}
+  \par\medskip
+}
+\newcommand{\narrativebridge}[1]{\begin{insightbox}[Narrative connection]#1\end{insightbox}}
+
+% Per-solution navigation.
+\newcommand{\solutionmeta}[3]{%
+  \hypertarget{solution:#1}{}\par\smallskip
+  {\small\textbf{Proposed target audience:} #2\par
+  \textcolor{LCDeep}{#3\par}}
+  \smallskip\noindent
+  \textcolor{LCDeep!35!white}{\rule{\linewidth}{.4pt}}\par\smallskip
+}
+\newcommand{\solutionreturn}[2]{\hyperlink{solution:#1}{#2}}
+\newcommand{\backtosolutions}[1]{%
+  \par\smallskip{\small\textcolor{LCDeep}{\textbf{Return to results:} #1}}\par\medskip
+}
+\newcommand{\purchasebar}[3]{%
+  \par\smallskip\textbf{#1}\par\noindent
+  \begin{tikzpicture}
+    \fill[LCSoft!42!white] (0,0) rectangle (\linewidth,3.6mm);
+    \fill[LCDeep] (0,0) rectangle ({#2*\linewidth},3.6mm);
+  \end{tikzpicture}
+  \par{\small #3}\par\smallskip
+}
+
+% Portrait-format hypothesis records.
+\newcommand{\researchfield}[2]{\textcolor{ObjectiveInk}{\bfseries #1}\par #2}
+\newcommand{\researchpair}[4]{%
+  \noindent
+  \begin{minipage}[t]{.485\linewidth}
+    \vspace{0pt}\RaggedRight\researchfield{#1}{#2}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{.485\linewidth}
+    \vspace{0pt}\RaggedRight\researchfield{#3}{#4}
+  \end{minipage}
+  \par
+}
+\newcommand{\hypothesisrecord}[5]{%
+  \begin{tcolorbox}[
+    enhanced,unbreakable,arc=0pt,boxrule=0pt,
+    colback=Objective!5!white,
+    colbacktitle=ObjectiveInk,coltitle=white,
+    fonttitle=\bfseries,title={#1},
+    left=3mm,right=3mm,top=2.5mm,bottom=2.5mm,
+    before skip=7pt,after skip=7pt,before upper=\RaggedRight]
+    \researchpair{How to test}{#2}{KPI and measurement responsibility}{#3}
+    \medskip
+    \noindent\textcolor{ObjectiveInk!35!white}{\rule{\linewidth}{.5pt}}\par\smallskip
+    \researchpair{If validated}{#4}{If not validated}{#5}
+  \end{tcolorbox}
+}
+
+% Yellow outline and base for the lightbulb icon.
+\newcommand{\solutionbulb}{%
+  \tikz[baseline=-.5ex,scale=.16]{%
+    \draw[Highlight,line width=.65pt]
+      (0,.15) -- (0,.35)
+      .. controls (-.85,1.05) and (-.6,1.9) .. (.2,1.9)
+      .. controls (1,1.9) and (1.25,1.05) .. (.4,.35)
+      -- (.4,.15);
+    \draw[Highlight,line width=.65pt] (0,-.05)--(.4,-.05);
+    \draw[Highlight,line width=.65pt] (.05,-.25)--(.35,-.25);
+  }%
+}

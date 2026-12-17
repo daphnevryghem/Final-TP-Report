@@ -1,0 +1,233 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{reportstyle}[2026/12/15 LC3 editorial style]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[default]{sourcesanspro}
+\RequirePackage[a4paper,left=21mm,right=21mm,top=27mm,bottom=23mm,headheight=34pt,headsep=6mm,footskip=12mm]{geometry}
+\RequirePackage[table]{xcolor}
+% Provisional colours sampled/approximated from current framework; replace with approved hex values.
+\definecolor{LCDeep}{HTML}{005662}
+\definecolor{LCMid}{HTML}{005662}
+\definecolor{LCSoft}{HTML}{A9C7C9}
+\definecolor{LCPale}{HTML}{E9F2F2}
+\definecolor{LCPaper}{HTML}{F5F7F7}
+\definecolor{Ink}{HTML}{20282A}
+\definecolor{Muted}{HTML}{506567}
+\definecolor{ObjOne}{HTML}{005662}
+\definecolor{ObjTwo}{HTML}{3D7B52}
+\definecolor{ObjThree}{HTML}{98764C}
+\definecolor{ObjThreeInk}{HTML}{5D4328}
+\colorlet{Objective}{LCDeep}
+\colorlet{ObjectiveInk}{LCDeep}
+\DeclareRobustCommand{\LCThree}{LC\textsuperscript{3}}
+
+\RequirePackage{float,tikz,setspace,graphicx,adjustbox,booktabs,tabularx,array,longtable,multicol,pdflscape,ragged2e,needspace,etoolbox,xparse}
+\RequirePackage{microtype}
+\RequirePackage{enumitem}
+\RequirePackage[explicit]{titlesec}
+\usetikzlibrary{arrows.meta,calc}
+\RequirePackage{fancyhdr}
+\RequirePackage[font=small,labelfont={bf,color=LCDeep},labelsep=period,justification=raggedright,singlelinecheck=false,skip=6pt,hypcap=false]{caption}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[backend=biber,style=numeric,sorting=none,maxbibnames=8,giveninits=true]{biblatex}
+\RequirePackage[hidelinks,unicode]{hyperref}
+\pdfstringdefDisableCommands{\def\LCThree{LC3}}
+\RequirePackage{bookmark}
+\RequirePackage{cleveref}
+\AtBeginDocument{%
+    \color{Ink}%
+    \justifying
+    \setlength{\parindent}{0pt}%
+    \setlength{\parskip}{6pt plus 1pt minus 1pt}%
+}
+\setlength{\JustifyingParindent}{0pt}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.085}
+\setlength{\columnsep}{8mm}
+\setlength{\multicolsep}{5pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\setlist{nosep,leftmargin=*,topsep=3pt,itemsep=2pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+% Large yellow chapter bands only in the main body.
+\newif\ifreportmainbands
+\reportmainbandsfalse
+
+% Three stylised hollow concrete blocks, drawn directly in TikZ.
+\newcommand{\sectionblockmotif}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round,line width=.55pt]
+    \foreach \bx/\by in {0/0,21/0,10.5/11}{%
+      \begin{scope}[shift={(\bx,\by)}]
+        \path[fill=LCDeep!16!Highlight,draw=LCDeep!72!Highlight]
+          (0,0)--(19,0)--(19,7)--(0,7)--cycle;
+        \path[fill=LCDeep!30!Highlight,draw=LCDeep!72!Highlight]
+          (19,0)--(24,4)--(24,11)--(19,7)--cycle;
+        \path[fill=Highlight!65!white,draw=LCDeep!72!Highlight]
+          (0,7)--(19,7)--(24,11)--(5,11)--cycle;
+        \foreach \hx in {3,11}{%
+          \path[fill=LCDeep!78!Highlight,draw=LCDeep!72!Highlight]
+            (\hx,8)--++(5,0)--++(3,2)--++(-5,0)--cycle;
+        }
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% Original compact band for front matter, references and appendices.
+\newcommand{\sectionband}[2]{%
+  \noindent\colorbox{ObjectiveInk}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\color{white}\bfseries
+      \fontsize{20}{22}\selectfont #1#2\vspace{4pt}}}}
+
+\newcommand{\mainsectionband}[2]{%
+    \begingroup
+    \setlength{\fboxsep}{3mm}%
+    \noindent
+    \makebox[\linewidth][c]{%
+        \colorbox{Highlight}{%
+            \parbox[c][32mm][c]
+            {\dimexpr\paperwidth-2\fboxsep\relax}{%
+                \centering
+                \begin{minipage}
+                {\dimexpr\textwidth-2\fboxsep\relax}
+
+                    \begin{minipage}[c]{.68\linewidth}
+                        \RaggedRight
+                        \hyphenpenalty=10000
+                        \exhyphenpenalty=10000
+                        \color{LCDeep}
+
+                        {\bfseries\fontsize{29}{30}
+                        \selectfont #1\par}
+
+                        \vspace{1.5mm}
+
+                        {\bfseries\fontsize{18}{20}
+                        \selectfont #2\par}
+                    \end{minipage}%
+                    \hfill
+                    \begin{minipage}[c]{.29\linewidth}
+                        \centering
+                        \sectionblockmotif
+                    \end{minipage}
+
+                \end{minipage}%
+            }%
+        }%
+    }%
+    \endgroup
+}
+\titleformat{\section}[block]{\normalfont}{}{0pt}{%
+  \ifreportmainbands
+    \mainsectionband{\thesection}{#1}%
+  \else
+    \sectionband{\thesection\enspace}{#1}%
+  \fi}
+\titleformat{name=\section,numberless}[block]{\normalfont}{}{0pt}{\sectionband{}{#1}}
+\titlespacing*{\section}{0pt}{18pt plus 3pt minus 2pt}{10pt}
+\titleformat{\subsection}[hang]{\normalfont\Large\bfseries\color{ObjectiveInk}}{\thesubsection}{0.6em}{#1}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{6pt}
+\titleformat{\subsubsection}[hang]{\normalfont\large\bfseries\color{ObjectiveInk}}{\thesubsubsection}{0.5em}{#1}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{#1}
+\titlespacing*{\paragraph}{0pt}{5pt}{0.5em}
+% Keep chapter bands with following text rather than forcing new pages.
+\pretocmd{\section}{\ifreportmainbands\Needspace{16\baselineskip}\else\Needspace{6\baselineskip}\fi}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\newcommand{\normalcontext}{\colorlet{Objective}{LCDeep}\colorlet{ObjectiveInk}{LCDeep}}
+% Objective-specific colour palette
+\definecolor{ObjectiveOne}{HTML}{2D5262}
+\definecolor{ObjectiveTwo}{HTML}{4F7147}
+\definecolor{ObjectiveThree}{HTML}{927044}
+
+% Set the active objective colours
+\newcommand{\objectivecontext}[1]{%
+  \ifcase#1\relax
+    \normalcontext
+  \or
+    \colorlet{Objective}{ObjectiveOne}%
+    \colorlet{ObjectiveInk}{ObjectiveOne}%
+  \or
+    \colorlet{Objective}{ObjectiveTwo}%
+    \colorlet{ObjectiveInk}{ObjectiveTwo}%
+  \or
+    \colorlet{Objective}{ObjectiveThree}%
+    \colorlet{ObjectiveInk}{ObjectiveThree}%
+  \fi
+}
+
+\newcommand{\reportnavtext}{%
+\ifcase\numexpr0\rightmark\relax\relax%
+\or Objective 1: Create a Market for Quality Blocks%
+\or Objective 2: Build Awareness and Encourage Trial of \LCThree{}%
+\or Objective 3: Encourage \LCThree{} Repeat Purchases%
+\fi}
+\newcommand{\reportnav}{%
+\ifcase\numexpr0\rightmark\relax\relax%
+\else\\[-1pt]{\scriptsize\color{Muted}\reportnavtext}%
+\fi}
+\pagestyle{fancy}
+% Running headers and page numbers
+\pagestyle{fancy}
+
+\fancypagestyle{report}{%
+    \fancyhf{}
+    \fancyhead[R]{%
+        \small\itshape\nouppercase{\leftmark}%
+    }
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Introduction opening page without running header
+\fancypagestyle{introfirst}{%
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+\renewcommand{\subsectionmark}[1]{}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\setlength{\bibitemsep}{3pt}
+\AtBeginBibliography{\small\RaggedRight}
+\urlstyle{same}
+% Sika-inspired contents: two columns, main entries underlined, no dot leaders.
+\makeatletter
+\renewcommand*\l@section[2]{\par\addvspace{5pt}\noindent\begingroup\small\bfseries\color{LCDeep}\leftskip=0pt\rightskip=0pt\parfillskip=0pt\hangindent=1.6em\hangafter=1\def\numberline##1{\makebox[1.6em][l]{##1}}#1\nobreak\hfill\mbox{#2}\par\endgroup\vspace{-2pt}\noindent\color{LCSoft}\rule{\linewidth}{.45pt}\par\vspace{-2pt}\color{Ink}}
+\renewcommand*\l@subsection[2]{\par\noindent\begingroup\small\leftskip=1.6em\rightskip=0pt\parfillskip=0pt\hangindent=2.5em\hangafter=1\def\numberline##1{\makebox[2.5em][l]{\color{Muted}##1}}#1\nobreak\hspace{.45em}\hfill\mbox{\color{Muted}#2}\par\endgroup}
+\renewcommand*\l@subsubsection[2]{}
+\newcommand{\reportcontents}{\section*{Contents}\begingroup\setlength{\parskip}{0pt}\begin{multicols}{2}\raggedcolumns\@starttoc{toc}\end{multicols}\endgroup}
+\makeatother
+\newcounter{mainbodypages}
+\newcounter{preappendixpages}
+\newcommand{\finishmainbody}{\clearpage\setcounter{mainbodypages}{\numexpr\value{page}-1\relax}\typeout{LC3 PAGE BUDGET: MAIN BODY = \arabic{mainbodypages} pages (target 30, maximum 33).}\ifnum\value{mainbodypages}>33\PackageWarningNoLine{reportstyle}{Main body exceeds 33 pages!}\else\ifnum\value{mainbodypages}>30\PackageWarningNoLine{reportstyle}{Main body exceeds target of 30 pages}\fi\fi\normalcontext}
+\newcommand{\finishpreappendix}{\clearpage\setcounter{preappendixpages}{\numexpr\value{page}-1\relax}\typeout{LC3 PAGE BUDGET: MAIN BODY PLUS REFERENCES = \arabic{preappendixpages} pages.}\ifnum\value{preappendixpages}>33\PackageWarningNoLine{reportstyle}{Main body plus references exceeds 33 pages; check counting rule}\fi\normalcontext}
+
+% Three design colours: CWSC teal, muted LC3 green, CWSC yellow.
+\definecolor{Highlight}{HTML}{FFD404}
+\colorlet{MasonTeal}{ObjOne}
+\colorlet{MasonPale}{ObjOne!12!white}
+\colorlet{LCblueDark}{ObjOne}
+\colorlet{LCblueLight}{ObjOne!12!white}
+\colorlet{LCblueVeryLight}{ObjOne!5!white}
+\colorlet{LCblueBorder}{ObjOne!32!white}
+\colorlet{LCgreenDark}{ObjTwo}
+\colorlet{LCgreenLight}{ObjTwo!12!white}
+\colorlet{LCgreenVeryLight}{ObjTwo!5!white}
+\colorlet{LCgreenBorder}{ObjTwo!32!white}
+\colorlet{LoyaltyBrown}{LCDeep}
+\colorlet{LoyaltyPale}{Highlight!17!white}
+\colorlet{LoyaltyLight}{Highlight!7!white}
+\newcolumntype{G}[1]{>{\hsize=#1\hsize\linewidth=\hsize\raggedright\arraybackslash}X}
+\newcommand{\conceptimage}[4]{\begin{minipage}[t]{\linewidth}\vspace{0pt}\centering\includegraphics[width=\linewidth,height=66mm,keepaspectratio]{#1}\captionof{figure}[#2]{#3}\label{#4}\end{minipage}}
+\newcommand{\conceptpair}[2]{\par\medskip\noindent\begin{minipage}[b]{.485\linewidth}#1\end{minipage}\hfill\begin{minipage}[b]{.485\linewidth}#2\end{minipage}\par\medskip}
+\newcommand{\concepttrio}[3]{\par\smallskip\noindent\begin{minipage}[t]{.32\linewidth}#1\end{minipage}\hfill\begin{minipage}[t]{.32\linewidth}#2\end{minipage}\hfill\begin{minipage}[t]{.32\linewidth}#3\end{minipage}\par\smallskip}
+\newcommand{\smallconcept}[4]{\par\medskip\noindent\begin{minipage}[t]{.78\linewidth}\conceptimage{#1}{#2}{#3}{#4}\end{minipage}\par\medskip}

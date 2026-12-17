@@ -1,0 +1,109 @@
+% Full LC3 report — CWSC-inspired editorial edition.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{reportstyle}
+\usepackage{tikz}
+
+% Colours for the decarbonisation box
+\definecolor{decarbteal}{HTML}{005563}
+\definecolor{decarblight}{HTML}{E8F1F0}
+\definecolor{decarbgreen}{HTML}{41785A}
+\definecolor{decarbgrey}{HTML}{A4AEAA}
+
+\input{layouts}
+\addbibresource{references.bib}
+\newcommand{\LCThreeHypothesisTable}[4]{%
+    \begin{landscape}
+    \begingroup
+
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\arrayrulewidth}{0.4pt}
+    \setlength{\parindent}{0pt}
+
+    \arrayrulecolor{LCgreenBorder}
+    \rowcolors{2}{LCgreenLight}{LCgreenVeryLight}
+
+    \vspace*{\fill}
+
+    \noindent
+    \begin{minipage}{\linewidth}
+    \centering
+
+    \captionof{table}{#1}
+    \label{#2}
+
+    \begin{tabularx}{\linewidth}{
+        |G{1.01}|G{1.06}|G{1.21}|G{0.86}|G{0.86}|
+    }
+    \hline
+
+    \rowcolor{LCgreenDark}
+    \textcolor{white}{\textbf{Hypothesis to validate}} &
+    \textcolor{white}{\textbf{How to test}} &
+    \textcolor{white}{\textbf{KPI and measurement responsibility}} &
+    \textcolor{white}{\textbf{If validated}} &
+    \textcolor{white}{\textbf{If not validated}} \\
+    \hline
+
+    #3
+
+    \end{tabularx}
+
+    \vspace{0.2cm}
+
+    \begin{minipage}{0.97\linewidth}
+        \footnotesize
+        \textit{#4}
+    \end{minipage}
+
+    \end{minipage}
+
+    \vspace*{\fill}
+
+    \endgroup
+    \end{landscape}
+}
+
+\usepackage{needspace}
+
+\begin{document}
+\pagenumbering{gobble}
+\input{Sections/Title Page}
+\pagenumbering{roman}
+\pagestyle{report}
+\normalcontext
+\input{frontmatter}
+\pagenumbering{arabic}
+\reportmainbandstrue
+\input{Sections/Introduction 14-12-26}
+\input{Sections/Ghanaian market 14-12-2026}
+\input{Sections/Developing our Intervention Framework}
+\input{Sections/Main results section}
+\input{Sections/Intervention Pathway 1}
+\input{Sections/Intervention Pathway 2}
+\input{Sections/Intervention Pathway 3}
+\normalcontext
+\input{Sections/Implementation Roadmap}
+\input{Sections/Website}
+\input{Sections/Discussion}
+\input{Sections/Limitations and future research}
+\input{Sections/Conclusion 2}
+\finishmainbody
+\reportmainbandsfalse
+\printbibliography[heading=bibintoc,title={References}]
+\finishpreappendix
+\pagestyle{plain}\small
+%\input{Sections/appendix}
+\input{Sections/appendix_new}
+
+\clearpage
+\normalcontext\pagestyle{report}
+\fancyhead[L]{}
+\section*{List of figures}\addcontentsline{toc}{section}{List of figures}
+\makeatletter\@starttoc{lof}\makeatother
+\clearpage
+\section*{List of tables}\addcontentsline{toc}{section}{List of tables}
+\makeatletter\@starttoc{lot}\makeatother
+\end{document}

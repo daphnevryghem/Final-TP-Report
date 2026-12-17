@@ -1,0 +1,62 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[LCDeep] (current page.south west) rectangle (current page.north east);
+% Geometric construction motif, only on cover.
+\begin{scope}[shift={([xshift=-12mm,yshift=61mm]current page.south east)}]
+\foreach \x/\y in {-1/0,-2/0,-3/0,-1/1,-2/1,-1/2}{
+\draw[white,opacity=.20,line width=1.1pt] (\x*2.6cm,\y*1.35cm) rectangle ++(2.45cm,1.19cm);
+\draw[white,opacity=.15,line width=.65pt] (\x*2.6cm+.27cm,\y*1.35cm+.22cm) rectangle ++(.67cm,.75cm);
+\draw[white,opacity=.15,line width=.65pt] (\x*2.6cm+1.48cm,\y*1.35cm+.22cm) rectangle ++(.67cm,.75cm);}
+\end{scope}
+\end{tikzpicture}
+\color{white}\noindent{\small\bfseries TRANSFORMATIVE PROJECT\hfill JANUARY 2027}\par
+\vspace{5mm}\textcolor{Highlight}{\rule{\textwidth}{1.2pt}}\par
+\vspace{22mm}
+{\fontsize{36}{39}\selectfont\bfseries Supporting \LCThree{}\\Market Adoption\\in Ghana\par}
+\vspace{6mm}
+{\large Developing market adoption and communication solutions for the informal concrete block sector\par}
+\vspace{16mm}
+{\large\bfseries Miroslava Fedotova\\Janina Spielkamp\\Daphne Vryghem\par}
+\vspace{6mm}
+{\small MSc Sustainable Management \& Technology\\Enterprise for Society (E4S)\\In collaboration with CWSC, EPFL\par}
+
+\vfill
+
+% Yellow separation line
+\noindent
+\textcolor{Highlight}{\rule{\textwidth}{1pt}}
+\par
+\vspace{8mm}
+
+% White partner logos
+\noindent
+\begin{minipage}[c]{0.15\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {Sections/Images/Logos/E4S_white.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.34\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {Sections/Images/Logos/CWSC_white.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.23\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {Sections/Images/Logos/Swisscontact_white.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.18\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {Sections/Images/Logos/LC3_white.png}
+\end{minipage}
+\par
+
+\vspace{3mm}
+
+\end{titlepage}
+\color{Ink}

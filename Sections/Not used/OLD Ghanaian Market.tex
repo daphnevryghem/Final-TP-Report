@@ -1,0 +1,186 @@
+\section{Understanding the Ghanaian Market - Mira}
+
+
+\subsection{Why Ghana? The housing and construction context}
+
+The report baseses itself on Ghana because LC3 is already produced and sold locally. CBI Ghana processes clay from the Volta Region at its plant in Tema and sells LC3 under the Supacem brand. Ghacem also sells LC3 under its EcoCool brand. Local production gives the study a practical starting point for examining what would make LC3 a regular choice for block-makers [Swisscontact, Ecosystem Analysis].
+
+Concrete blocks are widely used in Ghanaian housing. According to the 2021 Population and Housing Census, cement blocks or concrete were used for the outer walls of 64.1\% of dwellings nationwide and 82.5\% of urban dwellings [6]. Research on Ghana’s housing market also highlights the importance of incremental self-building, where households build their homes in stages as funds become available [7].
+
+Studies in Ghana help explain what shapes material choices and block quality. Research on cement preferences highlights brand trust, durability, ease of use, availability and professional recommendations [8]. Research on block production identifies inconsistent batching and gaps in artisans’ training as challenges for quality [9]. Swisscontact’s analysis adds that block-makers consider price, drying speed and how many blocks they can produce per bag, while buyers have limited ways to verify block strength. These findings explain why the study looks at both decisions: which cement block-makers use and which blocks masons and homeowners choose [Swisscontact, Ecosystem Analysis].
+
+\subsection{Self-build housing and key actors}
+
+Housing construction in Ghana can be organised by property developers or by households themselves. In developer-led projects, a company manages the construction process. In household-led construction, commonly called "self-build", households organise and finance construction, using hired workers, their own or family labour, or a combination of these.
+
+This study focuses on self-build housing because of its central
+role in Ghana's housing supply \cite[p.~6]{swisscontact-esa}.
+Figure~\ref{fig:ghana-actor-chain} introduces the main actors
+involved in supplying materials and building these homes.
+
+
+\begin{figure}[htbp]
+\centering
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+\begingroup
+\definecolor{actorTeal}{HTML}{005461}
+\definecolor{actorPale}{HTML}{DEECEC}
+% Optional argument moves the description upwards by the given distance.
+\newcommand{\actorcard}[3][0mm]{%
+  \parbox[t][0.85cm][t]{\linewidth}{\centering\bfseries #2}\\[5pt]
+  \parbox[t][2.3cm][c]{\linewidth}{\centering
+    \vspace*{-#1}#3\par\vspace*{#1}}}
+\begin{tikzpicture}[
+  x=\linewidth,y=1cm,
+  actor/.style={
+    draw=actorTeal!55,fill=actorPale,
+    rounded corners=3pt,line width=0.6pt,
+    text width=0.15\linewidth,minimum height=3.9cm,
+    inner xsep=4pt,inner ysep=7pt,
+    align=center,font=\normalfont\small},
+  supply/.style={-{Latex[length=1.8mm]},
+    draw=actorTeal,line width=0.9pt},
+  relationship/.style={draw=actorTeal,dashed,line width=0.9pt}
+]
+\node[actor] (producers) at (0.09,0) {
+  \actorcard{Cement producers}{Produce cement, including LC3}};
+\node[actor] (retailers) at (0.295,0) {
+  \actorcard[2mm]{Distributors and retailers}{Store and sell cement}};
+\node[actor] (yards) at (0.50,0) {
+  \actorcard{Block-makers}{Buy cement and produce concrete blocks}};
+\node[actor] (masons) at (0.705,0) {
+  \actorcard{Masons}{Select or recommend blocks and build with them}};
+\node[actor] (owners) at (0.91,0) {
+  \actorcard{Homeowners}{Organise and finance construction}};
+
+\draw[supply] (producers.east) -- (retailers.west);
+\draw[supply] (retailers.east) -- (yards.west);
+\draw[relationship] (yards.east) -- (masons.west);
+\draw[relationship] (masons.east) -- (owners.west);
+\draw[supply] (yards.south) -- ++(0,-0.6) -|
+  node[pos=0.25,below=3pt,font=\normalfont\footnotesize,
+    text=actorTeal,align=center]
+  {Blocks delivered to the building site} (owners.south);
+\end{tikzpicture}\par
+\endgroup
+\caption{Main actors in the self-build housing market. Solid arrows: material supply. Dashed lines: relationships involved
+in choosing and using blocks.}
+\label{fig:ghana-actor-chain}
+\end{figure}
+
+Construction often happens incrementally: households build in stages and purchase materials as funds become available. Swisscontact’s draft Ecosystem Assessment\footnote{The ESA report draws on fieldwork in Greater Accra,
+including in-depth interviews with 18 block-making yards and
+17 masons, six additional yard interviews for validation,
+and interviews with other market actors. The sample was
+purposive, and homeowners were not interviewed directly.
+Findings are therefore not statistically representative
+of Ghana as a whole \cite[p.~7]{swisscontact-esa}.} (September 2026), hereafter referred to as the “ESA report”, describes small, repeated material purchases in Greater Accra rather than single orders covering an entire building \cite[p.~24]{swisscontact-esa}.
+
+Within this process, paying for materials and choosing them are often separate responsibilities. Interviews with masons conducted for the ESA report indicate that homeowners generally pay for materials, while masons usually select the block supplier, size and type. Yard owners, in turn, choose the cement and production methods \cite[pp.~10--11, 24--25]{swisscontact-esa}. LC3 adoption therefore involves two connected decisions: which cement yards use to produce blocks, and which blocks are selected for construction.
+
+
+\subsection{LC3 cement producers and products}
+
+Three companies are relevant to Ghana's LC3 production,
+although their products and stages of development differ:
+
+\begin{itemize}
+
+\item \textbf{CBI} supplies Supacem LC3, including Supa Power
+42.5R \cite{cbi-products}. This matches the 42.5 cement strength
+class used by most block-making yards interviewed for the ESA
+report \cite[p.~11]{swisscontact-esa}. Its Tema facility houses
+the world's largest industrial-scale clay flash calciner,
+with capacity exceeding 400,000 tonnes of calcined clay
+annually \cite{heidelberg-calcined-clay}.
+
+\item \textbf{Ghacem} offers EcoCool 32.5N, a different cement
+strength class \cite{ghacem-products}. The ESA report describes
+its use for plastering and records one interviewed contractor
+using it for blocks \cite[pp.~16, 25]{swisscontact-esa}.
+
+\item \textbf{CIMPOR Global Holdings} reports that its Tema
+calcined-clay line has been commissioned and test production
+has begun \cite{cimpor-tema}. Its announcement does not establish
+whether finished LC3 cement is commercially available or
+which grades would be offered.
+
+\end{itemize}
+
+The grade distinction concerns the cement's strength under
+standard laboratory testing; it does not directly determine
+the strength of the finished blocks
+\cite{cement-strength-classes}.
+
+\subsection{Distribution and retail channels}
+
+The ESA report indicates that approximately 88\% of CBI's sales
+and 85\% of Ghacem's passed through distributors and retailers.
+These businesses often stock competing brands, while some
+block-making yards also sell cement and other building materials
+\cite[pp.~10, 15--16]{swisscontact-esa}.
+
+Product information does not always travel effectively through
+these channels. Some retailers stocked LC3 products without
+recognising LC3 as a distinct cement type, and manufacturer
+information did not consistently reach counter staff.
+Interviewed yards switched brands according to price,
+availability and perceived drying speed. Supacem was cheaper
+than some familiar brands during the fieldwork, but not every
+alternative, and its local availability was uneven
+\cite[pp.~11, 15--16]{swisscontact-esa}.
+
+
+\subsection{Block-yard profiles and production practices}
+
+The ESA report describes yards with different levels of
+mechanisation, from manual mixing followed by machine pressing
+to powered mixers and automated production lines. Although
+operating practices were often informal, all sampled yards
+reported business registration, bank accounts and written
+records. Technical skills were learned predominantly on the job
+\cite[pp.~10, 19]{swisscontact-esa}.
+
+Production decisions reflect cash flow and the speed of sale.
+Materials were commonly measured using headpans, wheelbarrows
+and shovels, while water was sometimes added by eye. Reported
+output commonly centred around 40 blocks per cement bag,
+but varied widely and was not independently verified. Blocks
+were commonly sold within one to three days of production
+\cite[pp.~7, 11--13]{swisscontact-esa}.
+
+Keeping blocks at the yard for longer curing occupies space and means waiting longer to receive payment. These arrangements create
+a need for cash to cover expenses before blocks are sold.
+\cite[pp.~12, 19]{swisscontact-esa}.
+
+Among interviewed yards, frequently reported constraints
+included transport, unreliable power and water, and production
+interruptions caused by machinery breakdowns and repairs
+\cite[pp.~13--14]{swisscontact-esa}.
+Reliance on casual workers, with workforces changing from
+week to week, also discouraged investment in training
+and made it difficult to retain skills within the yard
+\cite[p.~19]{swisscontact-esa}.
+Only one interviewed yard identified a shortage of customers
+as a problem \cite[p.~14]{swisscontact-esa}.
+
+
+\subsection{Why LC3 uptake is not automatic}
+
+\textbf{Commercial performance at the yard.}
+Block-makers evaluate cement through the number of blocks obtained per bag, the speed with which those blocks can be stacked and sold, strength as they perceive it, and price. Some yards that tried LC3 reported slow early drying and disappointing yield. However, preliminary technical trials under controlled conditions suggested comparable early strength and potentially higher yield. These accounts are not yet reconciled: earlier formulations, water dosing, aggregate variation, compaction and curing could all affect performance in a working yard. A cheaper bag is insufficient if the perceived loss of output or selling speed is greater than the price saving
+\cite[pp.~12--13, 32]{swisscontact-esa}
+\cite[Intervention~1.1]{swisscontact-project-design}.
+
+\textbf{Limited commercial reward for verified quality.}
+Buyers value block strength in principle, but typically judge it through appearance, or a drop test after only a few days. These checks do not establish compressive strength, and masons reported that some defects become apparent only one to three years after construction. As quality is difficult to verify at the time of purchase, buyers have limited grounds for paying more for better blocks. In practice, blocks with different cement content sell at broadly similar local prices, leaving yards with little financial incentive to invest in longer curing, careful measurement or laboratory testing
+\cite[pp.~12, 21--22, 25, 32]{swisscontact-esa}.
+
+\textbf{Incomplete information and trust networks.}
+Most interviewed yard owners acquired their skills informally and had received little outside training. Masons tend to trust personal experience and master masons; cement advertising makes brands familiar without consistently explaining how LC3 should be used. The ESA report also found that many masons knew Supacem or EcoCool but few understood LC3 as a technical category. Negative first-hand trials can therefore outweigh manufacturer claims unless new evidence is credible under everyday working conditions
+\cite[pp.~19, 25--27, 30]{swisscontact-esa}.
+
+\textbf{Weak market signals and enabling rules.}
+GSA already offers block testing and a Mark of Conformity, but smaller yards rarely use them and buyers cannot readily identify verified producers. The block standard was developed for sandcrete and was under review, while quality enforcement in self-build was limited. Green finance and building certification were also poorly aligned with recognising LC3: Ghana's taxonomy did not yet cover cement or block production, and EDGE did not distinguish the cement contained in blocks. Such systems are more likely to affect larger, formally specified projects than households building gradually
+\cite[pp.~20--21, 27--30]{swisscontact-esa}.

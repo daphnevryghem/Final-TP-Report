@@ -1,0 +1,212 @@
+\section{From market analysis to creative solutions}
+
+\subsection{Framework for sustained LC\textsuperscript{3} uptake}
+
+Rather than starting with the question of how 
+LC\textsuperscript{3} could be promoted, we considered what 
+would need to change for block-makers to choose it consistently 
+over time. This distinction is important because generating 
+interest in a material does not necessarily address the 
+conditions that determine whether it is purchased, used 
+successfully and purchased again. Reasoning backwards from 
+the goal of sustained uptake allowed us to identify three 
+complementary objectives, illustrated in Figure~\ref{fig:intervention_framework}.
+
+% All three compact objective bars are 60mm wide.
+% Each bar is 11mm high and contains only the objective title.
+% All eight small circles: diameter 22mm; all circle labels: 8pt / 9pt.
+% Figure 3: original circular structure and relative positions restored.
+% Objective 1 above the quality row; Objectives 2 and 3 below adoption.
+% Main goal on the right; two curved feedback arrows beneath adoption.
+% Upload beside main.tex; use \input{Figure_3_LC3_Framework}.
+% Requires tikz, adjustbox, float and \usetikzlibrary{arrows.meta}.
+% All type inherits the report's font. Wording follows Final_TP_Report_V1.
+\begin{figure}[H]
+\centering
+\begingroup
+\providecommand{\LCThree}{LC\textsuperscript{3}}
+\definecolor{TPFTeal}{HTML}{005662}
+\definecolor{TPFYellow}{HTML}{FFD404}
+% Screenshot colour converted from its embedded display profile to sRGB.
+\definecolor{TPFTurquoise}{HTML}{01A0AC}
+\definecolor{TPFSoftTealGrey}{HTML}{BDD5D7}
+\definecolor{TPFInk}{HTML}{20282A}
+\definecolor{TPFGrey}{HTML}{60686A}
+\definecolor{TPFLightGrey}{HTML}{EEF1F1}
+\definecolor{TPFObjectiveOne}{HTML}{2D5262}
+\definecolor{TPFObjectiveTwo}{HTML}{4F7147}
+\definecolor{TPFObjectiveThree}{HTML}{927044}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    x=1mm,y=-1mm,
+    font=\normalfont\fontsize{8}{9}\selectfont,
+    every node/.style={outer sep=0pt,inner sep=0pt,align=center},
+    % Draw empty, fixed-diameter circles. Labels are separate nodes so that
+    % their contents cannot alter the circle dimensions or label font size.
+    quality/.style={circle,draw=none,fill=TPFLightGrey,
+        minimum size=22mm,inner sep=0pt},
+    adoption/.style={circle,draw=none,fill=TPFTeal!13!white,
+        minimum size=22mm,inner sep=0pt},
+    circlelabel/.style={text=TPFInk,text width=17.5mm,inner sep=0pt,
+        font=\normalfont\fontsize{8}{9}\selectfont},
+    forward/.style={draw=TPFTeal,line width=.7pt,
+        -{Stealth[length=1.5mm,width=1.2mm]}},
+    feedback/.style={draw=TPFGrey,line width=.65pt,
+        -{Stealth[length=1.4mm,width=1.1mm]}},
+    conditional/.style={draw=TPFGrey,line width=.65pt,
+        dash pattern=on 1.3mm off .8mm,
+        -{Stealth[length=1.4mm,width=1.1mm]}},
+    note/.style={text=TPFGrey,font=\normalfont\fontsize{7}{8}\selectfont},
+    bracket/.style={draw=TPFTeal!70,line width=.55pt}
+]
+% Original upper heading and three quality circles.
+\path[fill=TPFObjectiveOne] (14,0) rectangle (74,11);
+\node[text=white,text width=56mm,
+    font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (44,5.5) {1. Create a market\\for quality blocks};
+\draw[bracket] (0,16) -- (0,14) -- (88,14) -- (88,16);
+\node[quality] (production) at (10,26) {};
+\node[circlelabel] at (production.center) {Consistent\\block\\production};
+\node[quality] (verification) at (43,26) {};
+\node[circlelabel] at (verification.center) {Independent\\verification\\and visible\\quality signals};
+\node[quality] (demand) at (76,26) {};
+\node[circlelabel] at (demand.center) {Buyer demand\\for quality\\blocks};
+\draw[forward] (production.east) -- (verification.west);
+\draw[forward] (verification.east) -- (demand.west);
+
+% The quality pathway is cement-neutral. Its LC3 link is conditional.
+\draw[draw=TPFGrey!45,line width=.45pt,
+    dash pattern=on 1.2mm off .7mm]
+    (0,36) -- (0,38) -- (88,38) -- (88,36);
+\draw[conditional] (38,38) -- (38,48);
+\node[note,anchor=west,text width=65mm] at (41,43)
+    {For \LCThree{} blocks: demonstrated performance\\
+     may support credibility; quality alone does not\\
+     create a preference for \LCThree{}};
+
+% Original lower adoption chain and large goal circle on the right.
+\node[adoption] (awareness) at (10,59) {};
+\node[circlelabel] at (awareness.center) {\LCThree{}\\awareness and\\recognition};
+\node[adoption] (value) at (38,59) {};
+\node[circlelabel] at (value.center) {Credible and\\relevant\\\LCThree{} offer};
+\node[adoption] (trial) at (66,59) {};
+\node[circlelabel] at (trial.center) {Initial\\\LCThree{} trial\\or purchase};
+\node[adoption] (experience) at (94,59) {};
+\node[circlelabel] at (experience.center) {Positive\\production and\\commercial\\experience};
+\node[adoption] (repeat) at (122,59) {};
+\node[circlelabel] at (repeat.center) {Repeat\\\LCThree{}\\purchases};
+\node[circle,fill=TPFYellow,draw=none,text=TPFTeal,
+    minimum size=40mm,text width=34mm,
+    font=\normalfont\bfseries\fontsize{12}{14}\selectfont]
+    (uptake) at (158,59) {Sustained\\\LCThree{} market\\uptake};
+\draw[forward] (awareness.east) -- (value.west);
+\draw[forward] (value.east) -- (trial.west);
+\draw[forward] (trial.east) -- (experience.west);
+\draw[forward] (experience.east) -- (repeat.west);
+\draw[forward] (repeat.east) -- (uptake.west);
+
+% Original two curved feedback routes, with qualified labels.
+\draw[feedback] (experience.south)
+    .. controls (82,84) and (50,84) .. (value.south);
+\node[note,fill=white,inner sep=.5mm] at (66,77)
+    {Confidence may be reinforced};
+\draw[feedback] (repeat.south)
+    .. controls (115,93) and (15,93) .. (awareness.south);
+\node[note,fill=white,inner sep=.5mm] at (66,86)
+    {If experiences are shared: visibility and word of mouth};
+
+% Original lower objective positions and groupings.
+% Original lower objective positions and groupings.
+\draw[bracket] (0,90) -- (0,92) -- (76,92) -- (76,90);
+\draw[bracket] (78,90) -- (78,92) -- (134,92) -- (134,90);
+
+% Objective 2 — Green
+\path[fill=TPFObjectiveTwo] (8,94) rectangle (68,105);
+\node[text=white,text width=56mm,
+    font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (38,99.5) {2. Build awareness and\\encourage trial of \LCThree{}};
+
+% Objective 3 — Brown
+\path[fill=TPFObjectiveThree] (76,94) rectangle (136,105);
+\node[text=white,text width=56mm,
+    font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (106,99.5) {3. Encourage \LCThree{}\\repeat purchases};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Framework linking three intervention objectives to sustained
+\LCThree{} market uptake. Arrows represent hypothesised relationships and
+feedback effects. Quality verification is independent of cement type;
+its contribution to \LCThree{} credibility depends on demonstrated
+performance. The objectives need not be implemented sequentially.}
+\label{fig:intervention_framework}
+\endgroup
+\end{figure}
+
+
+
+\begin{enumerate}
+    \item \textbf{Create a market for quality blocks.}
+    Connecting consistent production, independent verification 
+    and buyer demand could create commercial incentives for 
+    block-makers to maintain quality and strengthen confidence 
+    in LC3 where its performance is demonstrated. Verification 
+    would remain independent of cement type.
+
+    \item \textbf{Build awareness and encourage trial of 
+LC\textsuperscript{3}.}
+Potential customers need to recognise LC\textsuperscript{3} 
+as a distinct cement type and understand why it could be 
+relevant to their own construction or business decisions. 
+Rather than assuming that its environmental benefits will 
+drive adoption, this objective explores how locally relevant 
+messages, practical exposure and targeted incentives could 
+encourage potential customers to try the material.
+
+    \item \textbf{Encourage LC3 repeat purchases.}
+    An initial purchase alone does not ensure sustained uptake. 
+    Positive user experiences and relevant loyalty benefits 
+    could make continued LC3 use commercially worthwhile 
+    for block-makers.
+\end{enumerate}
+
+The three objectives can be pursued in parallel and could reinforce 
+one another. Verified block quality could strengthen the credibility 
+of LC\textsuperscript{3} communication, while positive experiences 
+following initial trials could encourage repeat purchases. Together, 
+the objectives could also support the wider decarbonisation 
+opportunities identified in the Introduction: quality verification 
+and communication could build confidence in material-efficient 
+hollow blocks, while equipment-related rewards and technical support 
+could encourage improved production practices. These relationships 
+remain hypotheses to be investigated through local research and 
+pilot testing.
+
+\subsection{Structure of the report}
+
+To translate the three objectives into potential actions, we 
+developed thirteen creative solutions, summarised in 
+Figure~\ref{fig:report structure}.
+
+
+Section 4 presents these 
+solutions and explains how they could address the market 
+barriers identified earlier. As their effectiveness has not 
+yet been established, each solution is accompanied by 
+hypotheses and proposed validation methods, detailed in 
+the appendices.
+
+Rather than expecting project partners to investigate every 
+solution individually, Section~5 identifies opportunities 
+to coordinate research and provides a roadmap to guide 
+decisions on which concepts to pursue, adapt or discard. 
+Section~6 introduces an interactive website developed to 
+support partners in this process beyond the duration of 
+our project. Section~7 then examines the reasoning behind 
+the proposed framework through academic literature and 
+examples from other markets, followed by a discussion of 
+the project's limitations and directions for future research.
+
+\input{Sections/Figure_4_LC3_Overview}
+
+
+

@@ -1,0 +1,1654 @@
+\begin{landscape}
+\newlength{\appendixfiguremaxheight}
+
+\addcontentsline{toc}{section}{Appendices}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+
+% Apply the Appendix prefix only to top-level headings.
+\makeatletter
+\let\originalappendixseccntformat\@seccntformat
+\newcommand{\appendixsectionheading}{Appendix~\thesection\enspace\textemdash\enspace}
+\renewcommand{\@seccntformat}[1]{%
+  \ifcsname appendix#1heading\endcsname
+    \csname appendix#1heading\endcsname
+  \else
+    \originalappendixseccntformat{#1}%
+  \fi
+}
+\makeatother
+
+% Start a dedicated landscape page for each figure.
+% The height limit leaves room for the heading and caption.
+\newenvironment{appendixfigureblock}[1][0.84]
+  {\clearpage
+   \setlength{\appendixfiguremaxheight}{#1\vsize}%
+   \noindent\begin{minipage}{\linewidth}}
+  {\end{minipage}\par}
+
+
+\section{Decarbonisation Potential of Concrete Block Production}
+\label{app:block-decarbonisation}\label{app:decarbonisation}
+
+The figure below illustrates how the adoption of LC3,
+combined with improvements in block design and production
+practices, could reduce the environmental footprint of
+Ghana's concrete block industry.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.85\linewidth,
+        height=0.55\textheight,
+        keepaspectratio
+    ]{Sections/Images/block_decarbonisation.png}
+    \caption{Combined decarbonisation potential of hollow
+    blocks, LC3 and mechanisation in concrete block production.
+    Reproduced from Munemo and Amadi
+    \cite{munemo-amadi-2026}, slide 20.     Emissions reduction estimates are preliminary and unpublished.}
+    \label{fig:block-decarbonisation}
+\end{figure}
+
+
+% Insert into the general market and technical background appendix.
+% Requires booktabs, tabularx, and array (for the table).
+\subsection{LC3 products and cement strength classes}
+\label{app:cement-products}
+
+Cement strength classes describe compressive strength measured on standardised mortar specimens, rather than on finished concrete blocks. The numerical classes 32.5 and 42.5 indicate minimum compressive strengths at 28 days, expressed in MPa. The letters N and R indicate normal and high early strength, respectively~\cite{cement-strength-classes,heidelberg-strength-classes}. The strength of a finished block also depends on its material proportions, aggregates, water content, compaction and curing.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Documented LC3 products and production status in Ghana.}
+    \label{tab:lc3-products-ghana}
+    \begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}p{0.21\textwidth}p{0.12\textwidth}X@{}}
+        \toprule
+        \textbf{Producer} & \textbf{Brand / product} & \textbf{Strength class} & \textbf{Product or production status} \\
+        \midrule
+        CBI Ghana & Supacem -- Supa Power & 42.5R & Documented LC3 product; corresponds to the numerical strength class commonly used by interviewed block-makers~\cite{cbi-products}\cite[p.~11]{swisscontact-esa}. \\
+        CBI Ghana & Supacem -- SupaFast & 32.5R & Documented LC3 product~\cite{cbi-products}. \\
+        Ghacem & EcoCool & 32.5N & Documented LC3 product; the ESA describes its use for plastering and records one interviewed contractor using it for blocks~\cite{ghacem-products}\cite[pp.~16, 25]{swisscontact-esa}. \\
+        CIMPOR Global Holdings & Not confirmed & Not confirmed & Calcined-clay line in Tema commissioned; test production reported. Commercial availability of finished LC3 cement not confirmed~\cite{cimpor-tema}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The reported preference for the 42.5 strength class does not establish that a lower strength class is unsuitable for a given block-making application.
+
+% Objective 1
+\objectivecontext{1}\section{Create a market for quality blocks}
+\label{app:quality-blocks}
+
+\subsection{Producing and verifying block quality}
+\begin{table}[H]
+\centering
+\caption{Produce and Verify Quality: Hypotheses to Action}
+\label{tab:produce-verify-quality-hypotheses}
+\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{3pt}
+\arrayrulecolor{MasonTeal}
+
+\begin{tabular}{
+    |>{\raggedright\arraybackslash}p{0.19\linewidth}
+    |>{\raggedright\arraybackslash}p{0.20\linewidth}
+    |>{\raggedright\arraybackslash}p{0.23\linewidth}
+    |>{\raggedright\arraybackslash}p{0.16\linewidth}
+    |>{\raggedright\arraybackslash}p{0.16\linewidth}|
+}
+\hline
+\rowcolor{MasonTeal}
+\color{white}\textbf{Hypothesis to validate} &
+\color{white}\textbf{How to test} &
+\color{white}\textbf{KPI and measurement responsibility} &
+\color{white}\textbf{If validated} &
+\color{white}\textbf{If not validated} \\
+\hline
+
+\rowcolor{MasonPale}
+\textbf{H1:} Yards receiving training, illustrated instructions and checklists produce a higher share of blocks meeting quality standards than yards using their usual practices. &
+Compare before--after changes in supported yards with changes in comparable unsupported yards. &
+\textbf{KPI:} Difference in conformity gains between groups, in percentage points. \par
+\textbf{Lead:} Technical partners, GSA, the University of Ghana, Swisscontact and blockyards. &
+Extend the support package to additional yards. &
+Investigate barriers, adapt the support package and retest. \\
+\hline
+
+\textbf{H2:} Supported yards maintain quality improvements over time, including after changes in production workers. &
+Repeat block tests and production observations; track staff changes and worker induction. &
+\textbf{KPIs:} Block conformity and adherence to procedures over time. \par
+\textbf{Lead:} Technical partners, GSA, the University of Ghana, Swisscontact and blockyards. &
+Include quality routines and worker induction in the support package. &
+Strengthen supervision, worker induction or follow-up support based on the problems identified. \\
+\hline
+
+\rowcolor{MasonPale}
+\textbf{H3:} With preparation support, interested yards can understand and comply with GSA certification requirements within an acceptable timeframe and budget. &
+Review certification requirements with interested yards and assess compliance. Record requirements met, remaining gaps, and the time and cost of addressing them. &
+\textbf{KPIs:} Understanding of certification requirements; compliance with requirements; time and cost per yard. \par
+\textbf{Lead:} Technical partners, GSA, the University of Ghana, Swisscontact and blockyards. &
+Offer the preparation approach to additional interested yards. &
+Identify barriers to compliance and revise the preparation support. \\
+\hline
+
+\textbf{H4:} GSA can provide testing, certification and ongoing monitoring with available capacity and sufficient funding to cover recurring costs. &
+Assess staff and laboratory capacity; compare recurring costs with realistic fee income and committed funding. &
+\textbf{KPIs:} Staff time per yard; service capacity; recurring funding gap. \par
+\textbf{Lead:} GSA, with technical partners, the University of Ghana, Swisscontact and blockyards. &
+Agree on a sustainable service-delivery and funding model. &
+Adjust service arrangements, fees or funding before expansion. \\
+\hline
+\end{tabular}
+\end{table}
+
+\par\medskip
+\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \setlength{\abovecaptionskip}{4pt}
+
+    \newlength{\blockyardfigurewidth}
+\setlength{\blockyardfigurewidth}{\linewidth}
+\ifdim\blockyardfigurewidth>1.46\textheight\relax
+    \setlength{\blockyardfigurewidth}{1.46\textheight}
+\fi
+
+\includegraphics[width=\blockyardfigurewidth]
+    {Sections/Images/Blockyard_Production_Instructions.pdf}\par
+\captionof{figure}[Illustrated work instructions for block production (detail)]{Illustrated work instructions for block production.}
+\label{fig:blockyard-instructions-detail}
+
+\smallskip
+
+\includegraphics[width=\blockyardfigurewidth]
+    {Sections/Images/Blockyard_Batch_Checklist.pdf}\par
+\captionof{figure}[Batch checklist for block production (detail)]{Batch checklist for block production.}
+\label{fig:blockyard-checklist-detail}
+\end{minipage}\par
+
+\subsection{Demand for verified block quality}
+\begin{table}[H]
+\centering
+\caption{Demand Quality: Hypotheses to Action}
+\label{tab:demand-quality-hypotheses}
+\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{3pt}
+\arrayrulecolor{MasonTeal}
+
+\begin{tabular}{
+    |>{\raggedright\arraybackslash}p{0.19\linewidth}
+    |>{\raggedright\arraybackslash}p{0.20\linewidth}
+    |>{\raggedright\arraybackslash}p{0.23\linewidth}
+    |>{\raggedright\arraybackslash}p{0.16\linewidth}
+    |>{\raggedright\arraybackslash}p{0.16\linewidth}|
+}
+\hline
+\rowcolor{MasonTeal}
+\color{white}\textbf{Hypothesis to validate} &
+\color{white}\textbf{How to test} &
+\color{white}\textbf{KPI and measurement responsibility} &
+\color{white}\textbf{If validated} &
+\color{white}\textbf{If not validated} \\
+\hline
+
+\rowcolor{MasonPale}
+\textbf{H1:} Explanations of block quality improve homeowners’ and masons’ understanding of verified block quality. &
+Compare before-and-after changes in understanding between audiences receiving the explanations and comparable audiences who do not. &
+\textbf{KPI:} Difference in understanding gains between groups. \par
+\textbf{Lead:} Research partner, with GSA reviewing the content. &
+Use the tested explanations in buyer outreach. &
+Simplify the content or change its format or messenger. \\
+\hline
+
+\textbf{H2:} Clear instructions and an easy way to check certification encourage more buyers to verify it before purchasing. &
+Randomly assign buyers to receive the guidance or usual information, then compare whether they check certification before purchase. &
+\textbf{KPI:} Share of buyers checking valid certification before purchase. \par
+\textbf{Lead:} Research partner and blockyards. &
+Expand the approach. &
+Identify barriers to checking certification and retest. \\
+\hline
+
+\rowcolor{MasonPale}
+\textbf{H3:} Clear instructions and an easy way to check certification encourage more buyers to purchase from certified yards. &
+Follow purchases in the same two groups; record price, availability and delivery conditions. &
+\textbf{KPI:} Share of purchases from yards with valid certification. \par
+\textbf{Lead:} Research partner, using buyer and yard records. &
+Expand where the benefits justify the costs. &
+Identify purchasing barriers and adapt the approach. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Mason Day: Quality information and yard challenge}
+\label{app:mason-day}
+
+\subsubsection{Objective}
+
+The objective of this intervention is to help masons understand block quality and how it can be verified, so they can request quality evidence when choosing suppliers and advising homeowners. This builds on the ESA’s finding that masons influence supplier choices and prioritise block strength, but often rely on appearance or informal drop and hammer tests [2, pp.~24--25].
+
+\subsubsection{Creative concept}
+
+Mason Day is a proposed practical training event for masons, developed with GSA and experienced masons. It would combine a short session on block quality and certification with a visit to nearby certified yards. During a yard challenge, participants could observe how production and block strength are checked and practise identifying what evidence to request. The event could be piloted once certified products are available.
+
+\subsubsection{Conditions for further development}
+
+Before organising the event, partners would need to confirm that certified products and nearby yards are available, and that GSA can participate and lead the yard exercise. The training content should clarify what certification covers, explain available strength tests and show masons where to check the results. Follow-up with participants and yards could assess whether the event leads to requests for quality evidence, supplier recommendations or enquiries.
+
+The hypotheses, proposed validation methods, KPIs and decision points for Mason Day are summarised in Table~\ref{tab:mason-day-hypotheses}.
+
+\subsubsection{Partners and responsibilities}
+
+Cement producers could coordinate the event and recruit participants with a mason association or training provider. GSA could confirm which products are certified, explain test results and lead the yard challenge. Master masons could help develop and deliver practical training.
+
+\clearpage
+\begin{table}[H]
+\centering
+\caption{Mason Day: Hypotheses to Action}
+\label{tab:mason-day-hypotheses}
+\small
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{3pt}
+\arrayrulecolor{MasonTeal}
+
+\begin{tabular}{
+    |>{\raggedright\arraybackslash}p{0.18\linewidth}
+    |>{\raggedright\arraybackslash}p{0.20\linewidth}
+    |>{\raggedright\arraybackslash}p{0.21\linewidth}
+    |>{\raggedright\arraybackslash}p{0.18\linewidth}
+    |>{\raggedright\arraybackslash}p{0.18\linewidth}|
+}
+\hline
+\rowcolor{MasonTeal}
+\color{white}\textbf{Hypothesis to validate} &
+\color{white}\textbf{How to test} &
+\color{white}\textbf{KPI and measurement responsibility} &
+\color{white}\textbf{If validated} &
+\color{white}\textbf{If not validated} \\
+\hline
+
+\rowcolor{MasonPale}
+\textbf{H1:} Learning about verified block quality would encourage masons to request quality evidence when choosing suppliers. &
+Survey masons on whether learning how quality is verified would influence their supplier choices, and why. &
+\textbf{KPI:} Share reporting greater willingness to request evidence, with reasons. \par
+\textbf{Lead:} Cement producers. &
+Develop the learning concept for pilot testing. &
+Explore what would make verified quality relevant to masons’ decisions. \\
+\hline
+
+\textbf{H2:} Masons would attend Mason Day if its timing, duration and participation support suited them. &
+Show a short event description. Ask about willingness to attend, preferred timing and duration, and the importance of lunch and transport support. &
+\textbf{KPIs:} Stated willingness to attend; preferred timing, duration and support. \par
+\textbf{Lead:} Cement producers. &
+Design a feasible event around masons’ preferences. &
+Shorten or reschedule the event, or integrate it into an existing mason meeting. \\
+\hline
+
+\rowcolor{MasonPale}
+\textbf{H3:} Masons would be more likely to request quality evidence if Mason Day showed them how to use it to compare suppliers and advise homeowners. &
+Present three topics: checking GSA certification, understanding strength results, and using evidence to advise homeowners. Ask which would most encourage them to request evidence, and why. &
+\textbf{KPIs:} Preferred topic, reasons for preference, and share saying it would encourage them to request evidence. \par
+\textbf{Lead:} Cement producers; GSA reviews technical content. &
+Build the preferred content into Mason Day. &
+Ask what information would influence supplier choices, then revise the session content. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{appendixfigureblock}
+\subsection{Illustrative poster on block quality}
+\label{app:quality-poster}
+    \begingroup
+\centering
+\includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/Comic_Poster.png}
+
+\captionof{figure}[Illustrative comic poster for homeowners (detail)]{Illustrative comic poster for homeowners.
+An initial concept for audience testing, requiring
+technical review of its explanations and example results.}
+\label{fig:quality-poster-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+
+% Objective 2
+\objectivecontext{2}\section{Build awareness and encourage trial of LC3}
+\label{app:lc3-awareness}
+
+\subsection{LC3 products and cement strength classes}
+\label{app:lc3-products}
+
+\subsubsection{Understanding cement strength classes}
+
+Cement strength classes describe compressive strength under
+standard laboratory testing after 28 days. The numbers
+32.5 and 42.5 indicate minimum strengths of 32.5 and 42.5
+megapascals (MPa), respectively. The letters describe early
+strength development: N indicates normal early strength,
+while R indicates high early strength
+\cite{cement-strength-classes}.
+
+These classifications concern the cement, rather than the
+finished blocks. Block strength also depends on the mix
+proportions, aggregates, water, compaction and curing.
+A preference for a higher cement strength class therefore
+does not establish that a lower class is unsuitable for
+a particular block-making application.
+
+\subsubsection{Products and production status}
+
+\begin{itemize}
+
+\item \textbf{CBI Ghana:}
+Its published LC3 range includes Supa Power 42.5R and
+SupaFast 32.5R under the Supacem brand
+\cite{cbi-products}. Supa Power corresponds to the 42.5
+strength class used by most block-making yards interviewed
+for the ESA report \cite[p.~11]{swisscontact-esa}.
+
+\item \textbf{Ghacem:}
+Its published product guide identifies EcoCool as 32.5N
+\cite{ghacem-products}. The ESA report describes its use
+for plastering and records one interviewed contractor using
+it for blocks \cite[pp.~16, 25]{swisscontact-esa}.
+
+\item \textbf{CIMPOR Global Holdings:}
+The company reports that its Tema calcined-clay line has
+been commissioned and test production has begun. The
+announcement does not specify commercially available
+finished LC3 products or their strength classes
+\cite{cimpor-tema}.
+
+\end{itemize}
+
+\subsection{Potential LC3 key messages to validate}
+\label{app:lc3-key-messages}
+
+The effectiveness of the creative concepts proposed under
+Objective 2 depends on the relevance of the messages they
+communicate. Table~\ref{tab:lc3-key-messages} presents a
+non-exhaustive set of potential messages and underlying values
+to investigate among different stakeholder groups in Ghana.
+
+Rather than prescribing a communication strategy, the table
+provides a starting point for market research. The findings
+should inform the positioning, design and adaptation of the
+proposed marketing interventions, as well as potentially
+support the communication strategies of cement producers.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTcapwidth}{0.92\linewidth}
+\newlength{\keymessagescolumnwidth}
+% The two @{} entries remove the outer padding, leaving three column gaps.
+\setlength{\keymessagescolumnwidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+
+\begin{longtable}{
+    @{}
+    >{\raggedright\arraybackslash}p{0.17\keymessagescolumnwidth}
+    >{\raggedright\arraybackslash}p{0.24\keymessagescolumnwidth}
+    >{\raggedright\arraybackslash}p{0.19\keymessagescolumnwidth}
+    >{\raggedright\arraybackslash}p{0.40\keymessagescolumnwidth}
+    @{}
+}
+
+\caption{Potential LC3 key messages and underlying values
+to investigate}
+\label{tab:lc3-key-messages}\\
+
+\toprule
+\textbf{Underlying value} &
+\textbf{Illustrative key message} &
+\textbf{Potential target audience} &
+\textbf{Research question} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{l}{
+    \textit{Table \thetable{} -- continued}
+}\\
+\toprule
+\textbf{Underlying value} &
+\textbf{Illustrative key message} &
+\textbf{Potential target audience} &
+\textbf{Research question} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{
+    \textit{Continued on next page}
+}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Local production &
+Made in Ghana &
+Homeowners, block-makers, retailers &
+Does locally produced cement generate greater preference
+than imported cement? \\
+\addlinespace
+
+National identity &
+A Ghanaian product for Ghanaian homes &
+Homeowners &
+Does association with Ghanaian identity increase
+product appeal? \\
+\addlinespace
+
+Local resources &
+Building Ghana with Ghana's own resources &
+Homeowners, block-makers &
+Does the use of locally sourced raw materials influence
+cement choice? \\
+\addlinespace
+
+Economic independence &
+Building a more self-reliant Ghana &
+Homeowners, contractors &
+Is reduced dependence on imported materials perceived
+as valuable? \\
+\addlinespace
+
+Local employment &
+Supporting Ghanaian jobs and businesses &
+Homeowners, retailers &
+Does supporting the local economy influence purchasing
+preferences? \\
+\addlinespace
+
+Affordability &
+Making quality housing more accessible &
+Homeowners &
+Would potential construction cost savings encourage
+LC3 adoption? \\
+\addlinespace
+
+Value for money &
+Getting more out of every bag &
+Block-makers &
+Does the potential cost per block matter more than
+the price per bag? \\
+\addlinespace
+
+Profitability &
+Supporting more profitable block-making businesses &
+Block-makers &
+Would demonstrated improvements in production economics
+encourage switching? \\
+\addlinespace
+
+Quality and reliability &
+Building with confidence &
+Homeowners, block-makers &
+Which quality assurances would generate trust in LC3? \\
+\addlinespace
+
+Durability &
+Building homes that last &
+Homeowners, contractors &
+How important is long-term durability when choosing
+construction materials? \\
+\addlinespace
+
+Family and legacy &
+Building a home for generations &
+Homeowners &
+Do emotional associations with family and legacy
+influence material preferences? \\
+\addlinespace
+
+Social aspiration &
+Building the future you aspire to &
+Homeowners &
+Can associations with progress and homeownership
+increase LC3's appeal? \\
+\addlinespace
+
+Innovation &
+A new generation of cement &
+Block-makers, contractors &
+Is technological innovation perceived as an advantage
+or a risk? \\
+\addlinespace
+
+Environmental responsibility &
+Building with a lower environmental footprint &
+All stakeholder groups &
+Under which circumstances do environmental benefits
+influence cement choice? \\
+\addlinespace
+
+Future generations &
+Building a better future for Ghana &
+Homeowners, general public &
+Does framing sustainability around future generations
+resonate more than technical environmental information? \\
+
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note: The proposed messages are illustrative
+and have not been empirically validated. The suggested target
+audiences are indicative. Any claims regarding affordability,
+material efficiency, local sourcing, employment, technical
+performance or environmental benefits must be substantiated
+before being used in commercial communication.}
+
+\begin{appendixfigureblock}
+\subsection{Elsie: Potential communication applications}
+\label{app:elsie}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Elsie’s LC3 Communication Toolkit.png}
+    \captionof{figure}[Illustrative applications of Elsie across LC3 communication channels (detail)]{Illustrative applications of Elsie across
+    LC3 communication channels.
+    Source: Authors' own concept illustration,
+    AI-assisted visualisation.}
+    \label{fig:elsie-moodboard-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+\begingroup
+
+% Colours from the intervention framework
+% Table formatting
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{LCgreenBorder}
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+
+\captionof{table}{Elsie as an LC3 Mascot: Hypotheses to Action}
+\label{tab:elsie-hypotheses}
+
+\begin{tabularx}{\linewidth}{
+    |
+    >{\hsize=1.01\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.06\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.21\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+}
+
+\hline
+
+% Header
+\rowcolor{LCgreenDark}
+\textcolor{white}{\textbf{Hypothesis to validate}} &
+\textcolor{white}{\textbf{How to test}} &
+\textcolor{white}{\textbf{KPI and measurement responsibility}} &
+\textcolor{white}{\textbf{If validated}} &
+\textcolor{white}{\textbf{If not validated}} \\
+\hline
+
+% Hypothesis 1
+\rowcolor{LCgreenLight}
+
+\textbf{H1:} Stakeholders perceive a mascot as a
+credible communication tool for cement.
+&
+Interview block-makers, homeowners and retailers
+using mock-ups conveying identical messages,
+with and without Elsie.
+&
+\textbf{KPI:} Difference in credibility ratings.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Develop Elsie using the key messages identified
+through shared market research.
+&
+Prioritise alternative formats, such as
+instructional illustrations.
+\\
+\hline
+
+% Hypothesis 2
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H2:} Elsie helps block-makers recognise
+and remember LC3.
+&
+A/B test packaging mock-ups with and without Elsie.
+&
+\textbf{KPI:} Difference in correct LC3 recognition
+and recall.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Use Elsie as a consistent visual cue for LC3
+on packaging.
+&
+Prioritise clearer LC3 labels or alternative
+visual identifiers.
+\\
+\hline
+
+% Hypothesis 3
+\rowcolor{LCgreenLight}
+
+\textbf{H3:} Elsie strengthens the communication
+of key LC3 messages valued by the target audience.
+&
+Compare mock-ups conveying the same shortlisted
+LC3 messages, with and without Elsie.
+&
+\textbf{KPIs:} Differences in message recall
+and purchase consideration.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Adapt Elsie's role and positioning to the messages
+that resonate with each audience.
+&
+Communicate the identified messages through
+alternative formats.
+\\
+\hline
+
+\end{tabularx}
+
+\par
+\vspace{0.2cm}
+
+% Explanatory note
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\itshape
+
+Potential key messages are presented in
+Table~\ref{tab:lc3-key-messages}.
+Ashesi University is a proposed research partner;
+its involvement has not yet been confirmed.
+Product-related claims should be validated by
+participating cement producers, supported by CWSC.
+
+\end{minipage}
+\end{minipage}
+
+\endgroup
+
+\begin{appendixfigureblock}
+\subsection{Educational cement packaging}
+\label{app:educational-packaging}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Packaging Moodboard.png}
+    \captionof{figure}[Cement packaging could become an educational tool, combining LC3 product recognition with practical produ (detail)]{Cement packaging could become an educational tool, combining LC3 product recognition with practical production guidance and quality information.}
+    \label{fig:LC3 educational packaging-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+\subsubsection{Hypotheses to action}
+\label{app:educational-packaging-hypotheses}
+
+\begingroup
+
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{LCgreenBorder}
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+
+\captionof{table}{Educational Cement Packaging: Hypotheses to Action}
+\label{tab:packaging-hypotheses}
+
+\begin{tabularx}{\linewidth}{
+    |
+    >{\hsize=1.01\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.06\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.21\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+}
+
+\hline
+
+\rowcolor{LCgreenDark}
+\textcolor{white}{\textbf{Hypothesis to validate}} &
+\textcolor{white}{\textbf{How to test}} &
+\textcolor{white}{\textbf{KPI and measurement responsibility}} &
+\textcolor{white}{\textbf{If validated}} &
+\textcolor{white}{\textbf{If not validated}} \\
+\hline
+
+% Hypothesis 1
+\rowcolor{LCgreenLight}
+
+\textbf{H1:} Block-makers notice and consult
+educational information on cement packaging.
+&
+Observe purchasing and production practices;
+interview block-makers about their use of
+packaging information.
+&
+\textbf{KPI:} Share noticing and consulting
+packaging information.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Use packaging as a recurring educational
+communication channel.
+&
+Prioritise more visible channels, such as
+retailer posters or practical demonstrations.
+\\
+\hline
+
+% Hypothesis 2
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H2:} At equal prices, redesigned LC3
+packaging increases block-makers' likelihood
+of choosing LC3.
+&
+Conduct mock purchasing tests comparing conventional
+and redesigned LC3 bags, with competing products
+at matched prices.
+&
+\textbf{KPI:} Difference in the share choosing
+LC3 across packaging versions.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Pilot redesigned packaging or supplementary
+labels at selected retailers.
+&
+Do not prioritise packaging redesign as a
+purchasing incentive; investigate other barriers.
+\\
+\hline
+
+% Hypothesis 3
+\rowcolor{LCgreenLight}
+
+\textbf{H3:} Combining relevant LC3 product
+messages with practical instructions on packaging
+improves block-makers' understanding and
+purchase consideration.
+&
+Compare packaging mock-ups featuring shortlisted
+LC3 messages, practical instructions, and a
+combination of both.
+&
+\textbf{KPIs:} Differences in correct LC3
+understanding, information recall and
+purchase consideration.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Combine relevant product messages with
+educational content in the packaging design.
+&
+Prioritise the better-performing content format
+or communicate information through separate channels.
+\\
+\hline
+
+% Hypothesis 4
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H4:} Illustrated instructions improve
+block-makers' understanding of correct
+production practices.
+&
+Compare illustrated guidance with text-only
+instructions; assess understanding of mixing,
+dosing and curing.
+&
+\textbf{KPI:} Difference in correct answers
+or practical demonstration scores.
+\par
+\textbf{Lead:} Ashesi University students with
+technical support (proposed).
+&
+Integrate technically approved instructions
+into packaging.
+&
+Simplify the illustrations or prioritise
+hands-on training and demonstrations.
+\\
+\hline
+
+\end{tabularx}
+
+\par
+\vspace{0.2cm}
+
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\itshape
+
+\textbf{Responsibilities and approval:}
+Ashesi University students could conduct stakeholder
+research and packaging tests, coordinated by Swisscontact.
+The shared key message research outlined in
+Table~\ref{tab:lc3-key-messages} should inform the
+packaging mock-ups. Before implementation, participating
+cement producers would validate technical instructions
+and product claims, with support from CWSC, and approve
+packaging designs. Swisscontact and participating
+producers would determine next steps based on the findings.
+
+\end{minipage}
+\end{minipage}
+
+\endgroup
+
+\begin{appendixfigureblock}
+\subsection{LC3 billboard campaign}
+\label{app:billboard}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Billboard campaign.png}
+    \captionof{figure}[Illustrative LC3 billboard campaign targeting prospective homeowners through the aspiration of building a (detail)]{Illustrative LC3 billboard campaign targeting prospective homeowners through the aspiration of building a lasting family home. The choice of audience, messaging and design would depend on local research, technical validation and producer approval.}
+    \label{fig:Billboard campaign-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+\subsubsection{Hypotheses to action}
+\label{app:billboard-hypotheses}
+
+\begingroup
+
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{LCgreenBorder}
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+
+\captionof{table}{Roadside Billboard Campaign: Hypotheses to Action}
+\label{tab:billboard-hypotheses}
+
+\begin{tabularx}{\linewidth}{
+    |
+    >{\hsize=1.01\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.06\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.21\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+}
+
+\hline
+
+\rowcolor{LCgreenDark}
+\textcolor{white}{\textbf{Hypothesis to validate}} &
+\textcolor{white}{\textbf{How to test}} &
+\textcolor{white}{\textbf{KPI and measurement responsibility}} &
+\textcolor{white}{\textbf{If validated}} &
+\textcolor{white}{\textbf{If not validated}} \\
+\hline
+
+% Hypothesis 1
+\rowcolor{LCgreenLight}
+
+\textbf{H1:} Billboard exposure increases
+enquiries or requests for LC3 cement and blocks.
+&
+Track enquiries at participating retailers and
+block-yards before and during the pilot;
+compare with non-campaign areas.
+&
+\textbf{KPIs:} Change in LC3 enquiries or requests;
+cost per additional enquiry.
+\par
+\textbf{Lead:} Retailers and block-makers,
+coordinated by Swisscontact.
+&
+Consider scaling where additional demand
+justifies campaign costs.
+&
+Reallocate resources to more effective channels,
+such as point-of-sale promotion.
+\\
+\hline
+
+% Hypothesis 2
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H2:} Homeowners and/or masons influence
+cement or block choices during house construction.
+&
+Interview homeowners, masons, block-makers
+and retailers about purchasing decisions.
+&
+\textbf{KPI:} Share of homeowners and masons
+reporting influence over material selection.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Target the relevant decision-makers with messages
+encouraging them to request LC3 or quality blocks.
+&
+Redirect communication towards stakeholders
+with greater influence over material selection.
+\\
+\hline
+
+% Hypothesis 3
+\rowcolor{LCgreenLight}
+
+\textbf{H3:} Short, visually supported LC3
+messages can be understood and remembered by
+the intended audience during brief billboard exposure.
+&
+Present billboard mock-ups featuring shortlisted
+LC3 messages for a few seconds and assess
+comprehension and recall.
+&
+\textbf{KPIs:} Share correctly recalling the
+message and associating it with LC3.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Prioritise the best-performing message and
+visual combination for the billboard pilot.
+&
+Simplify the content, adapt the visuals or
+prioritise alternative communication channels.
+\\
+\hline
+
+% Hypothesis 4
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H4:} Billboards in selected Accra
+locations increase LC3 awareness among the
+intended audience.
+&
+Run a limited pilot; compare LC3 awareness
+before and after exposure, including a
+comparison area.
+&
+\textbf{KPIs:} Change in LC3 recognition and recall.
+\par
+\textbf{Lead:} Ashesi University students (proposed);
+placement data from the media provider.
+&
+Consider expanding to locations with demonstrated
+reach and awareness gains.
+&
+Revise locations or creative content, or
+prioritise alternative channels.
+\\
+\hline
+
+\end{tabularx}
+
+\par
+\vspace{0.2cm}
+
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\itshape
+
+\textbf{Responsibilities and approval:}
+Ashesi University students could conduct stakeholder
+research and campaign-effectiveness surveys, coordinated
+by Swisscontact. Participating retailers and block-makers
+would support demand monitoring, while the advertising
+provider would supply placement and reach data.
+Billboard messaging should be informed by the shared
+research outlined in Table~\ref{tab:lc3-key-messages}.
+Cement producers, supported by CWSC, would validate
+product-related claims. Swisscontact and participating
+producers would approve campaign materials and determine
+next steps based on the findings.
+
+\end{minipage}
+\end{minipage}
+
+\endgroup
+
+\begin{appendixfigureblock}
+\subsection{Community landmark competition}
+\label{app:landmark-competition}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Community building.png}
+    \captionof{figure}[Community landmark competitions could bring LC3 into public spaces, creating opportunities for local enga (detail)]{Community landmark competitions could bring LC3 into public spaces, creating opportunities for local engagement and product awareness.}
+    \label{fig:Community landmark competition-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+\begingroup
+
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{LCgreenBorder}
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+
+\captionof{table}{Community Landmark Competition: Hypotheses to Action}
+\label{tab:landmark-hypotheses}
+
+\begin{tabularx}{\linewidth}{
+    |
+    >{\hsize=1.01\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.06\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.21\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+}
+
+\hline
+
+\rowcolor{LCgreenDark}
+\textcolor{white}{\textbf{Hypothesis to validate}} &
+\textcolor{white}{\textbf{How to test}} &
+\textcolor{white}{\textbf{KPI and measurement responsibility}} &
+\textcolor{white}{\textbf{If validated}} &
+\textcolor{white}{\textbf{If not validated}} \\
+\hline
+
+% Hypothesis 1
+\rowcolor{LCgreenLight}
+
+\textbf{H1:} The competition and its publicity
+increase LC3 awareness and recognition.
+&
+Conduct pre- and post-campaign surveys;
+monitor publicity and social media engagement.
+&
+\textbf{KPIs:} Change in correct LC3 recognition;
+campaign reach and engagement.
+\par
+\textbf{Lead:} Ashesi University students and
+communications partner (proposed).
+&
+Use the competition format and construction updates
+to communicate LC3 messages identified as
+relevant to local communities.
+&
+Revise messaging, publicity channels or
+the competition format.
+\\
+\hline
+
+% Hypothesis 2
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H2:} Communities are willing and able
+to submit landmark proposals using accessible
+formats.
+&
+Conduct community interviews and trial submissions
+using sketches, photos or short descriptions.
+&
+\textbf{KPIs:} Share expressing interest;
+share able to complete submissions.
+\par
+\textbf{Lead:} Ashesi University students (proposed).
+&
+Launch an open competition with simple
+submission requirements.
+&
+Simplify the process, offer assisted submissions
+or organise community design workshops.
+\\
+\hline
+
+% Hypothesis 3
+\rowcolor{LCgreenLight}
+
+\textbf{H3:} A visible LC3 landmark increases
+trust and interest in LC3 blocks and stimulates
+consideration of their use.
+&
+Compare residents' perceptions before and after
+construction; monitor LC3 enquiries at nearby
+retailers and block-yards.
+&
+\textbf{KPIs:} Change in quality perceptions
+and LC3-related enquiries.
+\par
+\textbf{Lead:} Ashesi University students,
+retailers and block-makers (proposed).
+&
+Explore replicating the concept in other
+communities.
+&
+Prioritise alternative demonstrations or
+direct buyer education.
+\\
+\hline
+
+\end{tabularx}
+
+\par
+\vspace{0.2cm}
+
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\itshape
+
+\textbf{Responsibilities and approval:}
+Ashesi University students could conduct community
+research and impact assessments, coordinated by
+Swisscontact. Campaign messaging should be informed
+by the shared research outlined in
+Table~\ref{tab:lc3-key-messages}.
+Before launching the competition, partners must confirm
+sponsorship, funding, prize conditions and technical
+support. The winning design would require land
+permissions, engineering review and construction
+approval from relevant authorities and technical
+partners. Funding must cover materials, labour and
+construction costs beyond LC3 cement, with construction
+scheduled outside the rainy season where feasible.
+Swisscontact and participating partners would determine
+next steps based on the findings.
+
+\end{minipage}
+\end{minipage}
+
+\endgroup
+
+\begin{appendixfigureblock}
+\subsection{Cultural-event activation}
+\label{app:cultural-event}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/DJ booth.png}
+    \captionof{figure}[Cultural-event activations could introduce LC3 to new audiences, including diaspora members considering h (detail)]{Cultural-event activations could introduce LC3 to new audiences, including diaspora members considering housing investments in Ghana.}
+    \label{fig:Cultural-event activation-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+\subsubsection{Hypotheses to action}
+\label{app:cultural-event-hypotheses}
+\begingroup
+
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{LCgreenBorder}
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+
+\captionof{table}{Cultural Event Promoting LC3: Hypotheses to Action}
+\label{tab:cultural-event-hypotheses}
+
+\begin{tabularx}{\linewidth}{
+    |
+    >{\hsize=1.01\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.06\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.21\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+}
+
+\hline
+
+\rowcolor{LCgreenDark}
+\textcolor{white}{\textbf{Hypothesis to validate}} &
+\textcolor{white}{\textbf{How to test}} &
+\textcolor{white}{\textbf{KPI and measurement responsibility}} &
+\textcolor{white}{\textbf{If validated}} &
+\textcolor{white}{\textbf{If not validated}} \\
+\hline
+
+% Hypothesis 1
+\rowcolor{LCgreenLight}
+
+\textbf{H1:} Using Ghanaian cultural events
+to promote LC3 improves perceptions of
+the material.
+&
+Compare reactions to a conventional LC3 display
+and a culturally themed DJ-booth mock-up
+conveying the same shortlisted LC3 messages
+among prospective homeowners and construction
+professionals.
+&
+\textbf{KPIs:} Average attractiveness and trust
+ratings (1--5) for each concept.
+\par
+\textbf{Lead:} Producer marketing team (proposed).
+&
+Develop the cultural activation concept and
+integrate the key messages identified through
+shared market research.
+&
+Prioritise conventional or technically
+focused communication.
+\\
+\hline
+
+% Hypothesis 2
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H2:} Visibly showcasing hollow blocks
+made with LC3 improves perceptions of their
+attractiveness and suitability.
+&
+Compare DJ-booth mock-ups with hidden versus
+exposed hollow-block features; assess
+understanding and perceived quality.
+&
+\textbf{KPIs:} Share recognising the hollow
+blocks; average perceived suitability
+rating (1--5).
+\par
+\textbf{Lead:} Producer marketing team (proposed).
+&
+Include exposed hollow-block features and
+verified technical information.
+&
+Adapt the display or prioritise technical
+demonstrations to address quality concerns.
+\\
+\hline
+
+% Hypothesis 3
+\rowcolor{LCgreenLight}
+
+\textbf{H3:} More positive perceptions encourage
+prospective customers, including the diaspora,
+to consider using LC3 in construction.
+&
+After concept testing, offer supplier information
+to prospective homeowners and product trials
+to block-makers; record actual requests.
+&
+\textbf{KPI:} Share requesting supplier
+information or an LC3 trial, by audience group.
+\par
+\textbf{Lead:} Producer commercial team (proposed).
+&
+Consider a small event pilot if genuine interest
+and feasibility are demonstrated.
+&
+Reconsider the activation's commercial value
+or explore alternative communication approaches.
+\\
+\hline
+
+\end{tabularx}
+
+\par
+\vspace{0.2cm}
+
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\itshape
+
+\textbf{Responsibilities and approval:}
+Participating cement producers' marketing and commercial
+teams could conduct concept testing, supported by
+Swisscontact and local research partners.
+Messaging should be informed by the shared research
+outlined in Table~\ref{tab:lc3-key-messages}.
+CWSC and participating technical partners could
+support the validation of product-related claims
+and the technical feasibility of the proposed
+installation. Event organisation should be considered
+only if preliminary testing demonstrates sufficient
+interest and feasibility.
+
+\end{minipage}
+\end{minipage}
+
+\endgroup
+
+\begin{appendixfigureblock}
+\subsection{Golden Ticket campaign}
+\label{app:golden-ticket}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/The Golden Ticket .png}
+    \captionof{figure}[A Golden Ticket campaign could encourage first-time LC3 purchases by offering block-makers the opportunit (detail)]{A Golden Ticket campaign could encourage first-time LC3 purchases by offering block-makers the opportunity to win practical business rewards.}
+    \label{fig:golden-ticket-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+\subsubsection{Hypotheses to action}
+\label{app:golden-ticket-hypotheses}
+
+\begingroup
+
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{LCgreenBorder}
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+
+\captionof{table}{Golden Ticket Campaign: Hypotheses to Action}
+\label{tab:golden-ticket-hypotheses}
+
+\begin{tabularx}{\linewidth}{
+    |
+    >{\hsize=1.01\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.06\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=1.21\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+    >{\hsize=0.86\hsize\linewidth=\hsize
+      \raggedright\arraybackslash}X
+    |
+}
+
+\hline
+
+\rowcolor{LCgreenDark}
+\textcolor{white}{\textbf{Hypothesis to validate}} &
+\textcolor{white}{\textbf{How to test}} &
+\textcolor{white}{\textbf{KPI and measurement responsibility}} &
+\textcolor{white}{\textbf{If validated}} &
+\textcolor{white}{\textbf{If not validated}} \\
+\hline
+
+% Hypothesis 1
+\rowcolor{LCgreenLight}
+
+\textbf{H1:} A Golden Ticket campaign gives
+block-makers an additional reason to try LC3.
+&
+Present the concept to block-makers who do not
+currently buy LC3. Explain winning chances and
+prize claims; ask whether it would influence
+their purchasing decision and why.
+&
+\textbf{KPI:} Share reporting increased willingness
+to try LC3, with reasons.
+\par
+\textbf{Lead:} Cement producers.
+&
+Develop a small campaign pilot.
+&
+Identify whether concerns relate to the
+promotion or LC3 itself; revise or deprioritise
+the concept.
+\\
+\hline
+
+% Hypothesis 2
+\rowcolor{LCgreenVeryLight}
+
+\textbf{H2:} Useful, affordable prizes are
+attractive enough to motivate participation.
+&
+Ask block-makers to rank LC3 vouchers, delivery
+vouchers, measuring tools, tool kits, practical
+training and factory visits. Invite other
+suggestions.
+&
+\textbf{KPIs:} Prize rankings and reasons for
+preferences, assessed alongside prize costs.
+\par
+\textbf{Lead:} Cement producers.
+&
+Select the most valued prizes within the
+campaign budget.
+&
+Explore alternative prizes or another
+purchase incentive.
+\\
+\hline
+
+% Hypothesis 3
+\rowcolor{LCgreenLight}
+
+\textbf{H3:} The campaign generates additional
+first-time LC3 purchases at an acceptable cost.
+&
+Pilot the campaign and compare first-time
+purchases with a similar group or area
+without the promotion.
+&
+\textbf{KPIs:} Additional first-time buyers;
+campaign cost per additional buyer.
+\par
+\textbf{Lead:} Cement producers.
+&
+Repeat or expand the campaign.
+&
+Adjust prizes, targeting or promotion,
+or stop if additional purchases do not
+justify costs.
+\\
+\hline
+
+\end{tabularx}
+
+\par
+\vspace{0.2cm}
+
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\itshape
+
+\textbf{Responsibilities and approval:}
+Participating cement producers would lead concept
+testing, prize selection, budgeting and campaign
+implementation, with support from Swisscontact
+where appropriate. Promotional materials could draw
+on the key messages identified through the shared
+research outlined in Table~\ref{tab:lc3-key-messages}.
+Campaign rules, prize conditions and commercial
+feasibility should be reviewed before implementation.
+
+\end{minipage}
+\end{minipage}
+
+\endgroup
+
+\clearpage
+
+% Objective 3
+\begin{appendixfigureblock}[0.74]
+\objectivecontext{3}\section{Encourage repeat purchases}
+\label{app:repeat-purchases}
+
+\subsection{LC3 loyalty programme}
+\label{app:lc3-loyalty}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/LoyaltyApp.png}
+    \captionof{figure}[A digital loyalty programme could incentivise repeat LC3 purchases by linking purchasing behaviour to equ (detail)]{A digital loyalty programme could incentivise repeat LC3 purchases by linking purchasing behaviour to equipment, training, and other rewards. The image is a mock-up of a digital LC3 loyalty programme. The interface and reward options are conceptual.}
+    \label{fig:loyalty-app-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\begin{appendixfigureblock}[0.90]
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/Loyalty Stamp.jpg}
+    \captionof{figure}[A physical sticker-based loyalty programme offers a low-tech alternative for rewarding repeat LC3 purchas (detail)]{A physical sticker-based loyalty programme offers a low-tech alternative for rewarding repeat LC3 purchases.}
+    \label{fig:loyalty-stamp-card-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\clearpage
+\subsubsection{Hypotheses to action}
+\label{app:loyalty-hypotheses}
+
+\begin{table}[H]
+\fontsize{12}{15}\selectfont
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.4}
+\centering
+\caption{Loyalty Programme: Hypotheses to Action}
+\label{tab:loyalty-hypotheses}
+\small
+\renewcommand{\arraystretch}{1.55}
+\setlength{\tabcolsep}{3pt}
+\arrayrulecolor{LoyaltyBrown}
+
+\begin{tabular}{
+|>{\raggedright\arraybackslash}p{0.19\linewidth}
+|>{\raggedright\arraybackslash}p{0.20\linewidth}
+|>{\raggedright\arraybackslash}p{0.23\linewidth}
+|>{\raggedright\arraybackslash}p{0.16\linewidth}
+|>{\raggedright\arraybackslash}p{0.16\linewidth}|
+}
+\hline
+\rowcolor{LoyaltyBrown}
+\color{white}\textbf{Hypothesis to validate} &
+\color{white}\textbf{How to test} &
+\color{white}\textbf{KPI and measurement responsibility} &
+\color{white}\textbf{If validated} &
+\color{white}\textbf{If not validated} \\
+\hline
+
+\rowcolor{LoyaltyPale}
+\textbf{H1:} A loyalty programme gives block-makers a reason to keep buying LC3. &
+Explain the concept to the target audience. Ask whether it would influence future purchases, why, and under what conditions. &
+\textbf{KPIs:} Share expressing interest and reasons for continued purchasing. \par
+\textbf{Lead:} Cement producers. &
+Develop a concrete programme for pilot testing. &
+Identify barriers and adapt or reconsider the concept. \\
+\hline
+
+\rowcolor{LoyaltyLight}
+\textbf{H2:} Block-makers value attainable rewards that support their business. &
+Ask yards to rank repairs, rental, machine-deposit support, LC3 discounts and delivery vouchers, with clear values and earning requirements. &
+\textbf{KPIs:} Reward rankings and acceptable earning thresholds. \par
+\textbf{Lead:} Cement producers. &
+Select preferred, affordable rewards. &
+Revise rewards or earning requirements. \\
+\hline
+
+\rowcolor{LoyaltyPale}
+\textbf{H3:} Block-makers find a physical card or digital record convenient to use. &
+Show both formats. Ask about access, preferences and difficulties, then let participants try recording a purchase and claiming a reward. &
+\textbf{KPIs:} Format preference, successful completion and assistance needed. \par
+\textbf{Lead:} Cement producers. &
+Use the preferred workable format in the pilot. &
+Simplify the process and retest. \\
+\hline
+
+\rowcolor{LoyaltyLight}
+\textbf{H4:} Cement producers see a feasible commercial case for the programme. &
+Discuss willingness to fund and manage it. Estimate reward and administration costs and the additional sales needed to cover them. &
+\textbf{KPIs:} Producer willingness, estimated costs and required additional sales. \par
+\textbf{Lead:} Cement producers. &
+Agree on a pilot budget and success criteria. &
+Adjust the funding or reward model before proceeding. \\
+\hline
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{appendixfigureblock}[0.74]
+\normalcontext\section*{Shared supporting material}
+\addcontentsline{toc}{section}{Shared supporting material}
+
+\subsection*{Swisscontact Theory of Change}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/Swisscontact ToC.png}
+    \captionof{figure}{Swisscontact's Theory of Change identifies yard performance, demand for quality, and enabling rules as three drivers of LC3 market adoption.}
+    \label{fig:swisscontact_toc}
+    \label{app:swisscontact}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\begin{appendixfigureblock}
+\subsection*{Value chain targets of proposed interventions}
+    \begingroup
+    \centering
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/Targets Intervention.png}
+    \captionof{figure}{Draft stakeholder map for selected interventions. In the final report, we will reference this map in the main text and reorganise it around the three objectives and six action levers. The updated map will show the target audiences and potential implementation partners for all thirteen creative concepts.}
+    \label{fig:Targets Intervention}
+    \label{app:Targets Intervention}
+    \par\endgroup
+\end{appendixfigureblock}
+
+
+\end{landscape}

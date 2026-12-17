@@ -1,0 +1,168 @@
+\section{Understanding the Ghanaian Market}
+\label{sec:ghanaian-market}
+
+\subsection{Ghana's Informal Housing Market}
+\label{sec:informal-housing}
+
+Housing in Ghana is delivered predominantly through household-led self-build construction. Estimates suggest that households and the contractors they hire provide around 90\% of housing, while the formal sector contributes approximately 10\%~\cite{cahfghana,kavaarpuo2024}. Cement blocks or concrete form the exterior walls of 64.1\% of dwelling units nationally and 82.5\% in urban areas~\cite{ghana-census-2021}, highlighting the importance of cement-based materials in the housing market.
+
+In self-build construction, households organise and finance their homes, often building incrementally as funds become available~\cite{swisscontact-project-design}. The ESA describes households in Greater Accra purchasing materials in small, repeated orders rather than buying everything for a house at once~\cite[p.~24]{swisscontact-esa}. Given the importance of this construction model and the widespread use of concrete blocks, this report focuses on the informal concrete-block housing market. Figure~\ref{fig:ghana-market-structure} situates the focal market within the broader construction sector and illustrates the main actors involved in supplying, selecting and using concrete blocks.
+
+
+\begin{figure}[H]
+\centering
+\begingroup
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    x=1mm,y=1mm,
+    font=\normalfont\fontsize{9}{10.5}\selectfont,
+    every node/.style={outer sep=0pt,inner sep=1.5mm,align=center},
+    box/.style={rectangle,rounded corners=0pt,line width=.5pt,
+        draw=LCSoft,fill=LCPale,text=LCDeep},
+    secondary/.style={box,draw=LCSoft!55!white,fill=LCPaper,text=Muted},
+    hierarchy/.style={draw=LCSoft,line width=.6pt,line join=miter},
+    supply/.style={draw=LCDeep,line width=.65pt,line join=miter,
+        -{Stealth[length=1.5mm,width=1.2mm]}},
+    decision/.style={draw=LCDeep,line width=.65pt,dash pattern=on 1.5mm off 1mm},
+    actor/.style={box,minimum width=28mm,minimum height=24mm},
+    role/.style={text=Ink,text width=25mm,font=\normalfont\fontsize{8}{9.5}\selectfont}
+]
+% Original top-down branching, spread across the text width.
+\draw[hierarchy] (84,-8) -- (84,-10.5) -- (58,-10.5) -- (58,-13);
+\draw[hierarchy] (84,-10.5) -- (144,-10.5) -- (144,-13);
+\draw[hierarchy] (58,-21) -- (58,-23) -- (42,-23) -- (42,-25);
+\draw[hierarchy] (58,-23) -- (102,-23) -- (102,-25);
+
+\node[box,fill=LCDeep,draw=LCDeep,text=white,
+    minimum width=168mm,minimum height=8mm,
+    font=\normalfont\bfseries\fontsize{10}{11.5}\selectfont]
+    at (84,-4) {Ghanaian construction market};
+\node[box,minimum width=116mm,minimum height=8mm,
+    font=\normalfont\bfseries\fontsize{9}{10.5}\selectfont]
+    at (58,-17) {Housing construction};
+\node[secondary,minimum width=48mm,minimum height=8mm]
+    at (144,-17) {Other construction};
+\node[box,
+    minimum width=84mm,minimum height=14mm,text width=79mm]
+    at (42,-32)
+    {About 90\%\\Household-led self-build housing};
+\node[secondary,minimum width=28mm,minimum height=14mm,text width=24mm]
+    at (102,-32)
+    {About 10\%\\Formal,\\developer-led};
+
+% Bold diagonal focus connectors share the centre of the household box bottom.
+\draw[draw=LCDeep!55!white,line width=2pt]
+    (42,-39) -- (0,-44);
+\draw[draw=LCDeep!55!white,line width=2pt]
+    (42,-39) -- (168,-44);
+
+% Report-focus panel: straight edges and the report's teal palette.
+\path[fill=LCPale!45!white,draw=LCSoft,line width=.5pt]
+    (0,-44) rectangle (168,-100);
+\path[fill=Highlight] (0,-44) rectangle (168,-51);
+\node[text=LCDeep,font=\normalfont\bfseries\fontsize{8}{9.5}\selectfont,
+    anchor=west] at (2,-47.5) {FOCUS OF THIS REPORT};
+\node[text=LCDeep,font=\normalfont\bfseries\fontsize{11}{12}\selectfont]
+    at (84,-55.5) {Informal concrete-block housing market};
+
+% Five actors. Separate headings and roles keep text away from connectors.
+\foreach \x/\id in {18/producer,51/retailer,84/maker,117/mason,150/owner}{
+    \node[actor] (\id) at (\x,-73) {};
+}
+\node[text=LCDeep,text width=25mm,font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (18,-66) {Cement\\producers};
+\node[text=LCDeep,text width=25mm,font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (51,-66) {Distributors\\and retailers};
+\node[text=LCDeep,text width=25mm,font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (84,-66) {Block-makers};
+\node[text=LCDeep,text width=25mm,font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (117,-66) {Masons};
+\node[text=LCDeep,text width=25mm,font=\normalfont\bfseries\fontsize{8.5}{10}\selectfont]
+    at (150,-66) {Homeowners};
+
+\node[fill=white,text=LCDeep,minimum width=22mm,minimum height=5mm]
+    at (18,-73) {OPC};
+\node[fill=white,text=LCDeep,minimum width=22mm,minimum height=5mm]
+    at (18,-80) {\LCThree{}};
+\node[role] at (51,-77) {Supply cement\\and product\\information};
+\node[role] at (84,-77) {Select cement\\and produce\\blocks};
+\node[role] at (117,-77) {Recommend or\\select blocks;\\build walls};
+\node[role] at (150,-77) {Finance and\\organise\\construction};
+
+% Supply and purchasing links stay in the clear gaps between cards.
+\draw[supply] (producer.east) -- (retailer.west);
+\draw[supply] (retailer.east) -- (maker.west);
+\draw[decision] (maker.east) -- (mason.west);
+\draw[decision] (mason.east) -- (owner.west);
+\draw[supply] (maker.south) -- (84,-88) -- (150,-88) -- (owner.south);
+\node[text=Muted,font=\normalfont\fontsize{8}{9}\selectfont,
+    fill=LCPale!45!white,inner sep=.6mm] at (117,-90.5)
+    {Blocks delivered to the building site};
+
+% Compact legend, within the figure's square frame.
+\draw[supply] (5,-97.5) -- (13,-97.5);
+\node[anchor=west,text=Muted,inner sep=.8mm,
+    font=\normalfont\fontsize{7.5}{9}\selectfont]
+    at (14,-97.5) {Material supply};
+\draw[decision] (65,-97.5) -- (73,-97.5);
+\node[anchor=west,text=Muted,inner sep=.8mm,
+    font=\normalfont\fontsize{7.5}{9}\selectfont]
+    at (74,-97.5) {Purchasing and decision relationships};
+\end{tikzpicture}
+\end{adjustbox}
+\endgroup
+\caption[Ghanaian informal concrete-block market structure]{Market structure and key actors in Ghana's informal concrete-block housing sector. Solid arrows indicate material flows; dashed lines indicate purchasing and decision-making relationships. Authors' illustration, drawing on~\cite{munemo-amadi-2026,swisscontact-esa,cahfghana,kavaarpuo2024}.}
+\label{fig:ghana-market-structure}
+\end{figure}
+
+
+
+
+\subsection{Market Structure and Purchasing Decisions}
+\label{sec:market-structure}
+
+The concrete-block supply chain connects cement producers and distributors with block-makers, masons and homeowners. Each actor influences a different stage, from cement availability and selection to block production, purchasing and use. Ghana's emerging \LCThree{} supply base is concentrated around Tema, with clay sourced from the Volta Region~\cite{ifc-cbi-esrs,heidelberg-calcined-clay}. 
+
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.96\linewidth,height=70mm,keepaspectratio]{Sections//Images/LC3 Supply Geography in Ghana}
+\caption[LC\textsuperscript{3} production geography in Ghana]{Geographical overview of LC\textsuperscript{3} production in Ghana, highlighting the Volta Region as a clay source and Tema as a hub for CBI Ghana, Ghacem, and CIMPOR.}
+    \label{fig:LC3 Supply Geography in Ghana}
+\end{figure}
+
+
+Three producers are relevant to the development of \LCThree{} in Ghana, although their products and stages of development differ:
+
+\begin{itemize}
+    \item \textbf{CBI Ghana} supplies \LCThree{} under the Supacem brand, including a product in the 42.5 cement strength class commonly used by block-makers interviewed for the ESA~\cite{cbi-products}\cite[p.~11]{swisscontact-esa}.
+    
+    \item \textbf{Ghacem}'s documented EcoCool product belongs to the 32.5N strength class~\cite{ghacem-products}.
+    
+    \item \textbf{CIMPOR Global Holdings} has commissioned a calcined-clay plant in Tema and reported the start of test production. Commercial availability of its finished \LCThree{} cement has not been confirmed~\cite{cimpor-tema}.
+\end{itemize}
+
+The reported preference for the 42.5 class is relevant to understanding cement purchasing behaviour, but does not establish whether another strength class is unsuitable for block-making. Further product and strength-class details are summarised in Appendix~\ref{app:cement-products}.
+
+
+Cement reaches block-makers primarily through distributors and retailers, which account for approximately 88\% of CBI's sales and 85\% of Ghacem's sales~\cite[pp.~10, 15--16]{swisscontact-esa}. These actors influence both local product availability and access to product information. However, the ESA identifies uneven \LCThree{} availability and gaps in retailers' knowledge of the material. Block-makers also switch cement brands in response to price, availability and perceived setting time~\cite[pp.~11, 15--16]{swisscontact-esa}.
+
+Block-makers choose the cement and production methods used to manufacture blocks, masons often select or recommend block suppliers, and homeowners generally organise and finance construction~\cite[pp.~10--11, 24--25]{swisscontact-esa}. The person paying for construction materials may therefore not be the person selecting them. Sustained \LCThree{} uptake depends both on block-makers choosing \LCThree{} and on masons and homeowners being willing to purchase and use blocks made with it.
+
+\subsection{Barriers to Sustained \LCThree{} Uptake}
+\label{sec:adoption-barriers}
+
+Despite the emergence of local \LCThree{} production, sustained market uptake remains constrained by several interconnected barriers identified through the ESA and discussions with project partners.
+
+\begin{twocoltext}
+\paragraph{Production and commercial constraints.} Block-making yards range from manual production to automated lines, with material proportioning and production practices varying between yards. The ESA records an average reported yield of around 40 blocks per cement bag, although this figure varied and was not independently verified. Blocks were commonly sold within one to three days, as longer curing periods require additional space and delay payment. Transport constraints, unreliable power and water supply, and machinery breakdowns further affect yard operations~\cite[pp.~7, 10--14, 19]{swisscontact-esa}. These conditions explain why block-makers value predictable output, rapid production and sales, and manageable costs. The ESA also records concerns about slower early strength development and disappointing block yields associated with \LCThree{}~\cite[pp.~12--13, 32]{swisscontact-esa}. Subsequent discussions with CWSC clarified that these concerns reflected hearsay rather than documented unsuccessful trials. Preliminary technical trials under controlled conditions suggested comparable early strength and block yields between \LCThree{} and other cement types. Performance in working yards may depend on cement formulation, water content, aggregate variation, compaction and curing. Nevertheless, perceived losses in output or selling speed may discourage \LCThree{} adoption, even where its price per bag is lower.
+
+\paragraph{Limited commercial reward for verified quality.} Although buyers value block strength, quality is difficult to assess at the point of purchase. Buyers often rely on visual appearance, while informal drop tests may be performed at clients' request. These checks do not establish compressive strength, and deficiencies may become apparent only much later. The ESA reports that blocks with different cement contents often sell at similar prices, giving yards limited commercial incentive to invest in quality-related measures such as appropriate curing, careful material proportioning and laboratory testing~\cite[pp.~12, 21--22, 25, 32]{swisscontact-esa}. This may also limit opportunities to differentiate well-produced, material-efficient hollow blocks from other products.
+
+\paragraph{Incomplete information and trust networks.} Most interviewed yard owners learned their skills informally and had received little external training, while masons often rely on personal experience and recommendations from master masons. Although many interviewees knew brands such as Supacem and EcoCool, few understood \LCThree{} as a distinct cement category or how it should be used. Brand familiarity therefore does not necessarily translate into understanding of the technology. Negative perceptions and hearsay may outweigh manufacturer claims unless credible evidence of \LCThree{} performance is communicated in ways that are relevant to everyday working conditions~\cite[pp.~19, 25--27, 30]{swisscontact-esa}.
+
+\paragraph{Weak market signals and enabling conditions.} The Ghana Standards Authority (GSA) offers block testing and a Mark of Conformity, but these services are rarely used by smaller block-making yards, making it difficult for buyers to identify products with verified quality. The ESA also reports that the block standard, originally developed for sandcrete, was under review and that quality enforcement in self-build construction remained limited. Green finance and building certification offered little recognition of \LCThree{}, particularly in the informal housing sector~\cite[pp.~20--21, 27--30]{swisscontact-esa}.
+
+\end{twocoltext}
+
+Taken together, these barriers suggest that sustained \LCThree{} uptake requires more than increasing awareness of the material. Block-makers need confidence in its performance and commercially worthwhile reasons to adopt and continue using it, while masons and homeowners need credible information to recognise and value block quality. These findings provide the starting point for the intervention framework developed in the following section.
