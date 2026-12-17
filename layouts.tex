@@ -3,7 +3,7 @@
 \newcommand{\sectionintro}[1]{{\large\color{LCDeep}#1\par}\smallskip}
 
 % Select the color for the current objective.
-\newcommand{\objectivecontext}[1]{%
+\providecommand{\objectivecontext}[1]{%
   \ifnum#1=1
     \colorlet{Objective}{ObjOne}%
     \colorlet{ObjectiveInk}{ObjOne}%
@@ -192,6 +192,7 @@
 % Results: solution strip follows the current objective.
 % Label and lightbulb remain yellow.
 \NewDocumentEnvironment{solutionbox}{m}{%
+  \setapprefwhere{#1}%
   \Needspace{10\baselineskip}%
   \begin{tcolorbox}[
     reportbox,breakable,colback=LCPaper,
@@ -215,6 +216,7 @@
 }
 
 \newcommand{\minisolution}[2]{%
+  \setapprefwhere{#1}%
   \begin{tcolorbox}[
     reportbox,unbreakable,colback=LCPaper,
     borderline west={3pt}{0pt}{Objective}]
@@ -233,15 +235,68 @@
 }
 \newcommand{\narrativebridge}[1]{\begin{insightbox}[Narrative connection]#1\end{insightbox}}
 
-% Per-solution navigation.
+% =====================================================================
+% Two-way navigation between the main text and the appendix
+% ---------------------------------------------------------------------
+% MAIN TEXT:  \appref{target-label}{link text}
+%   Prints a clickable link to the appendix item, followed by its page
+%   number, and leaves an invisible anchor at this spot. Inside a solution
+%   box the anchor is named after the solution; elsewhere after the section.
+%   \appref*{...}{...} does the same without the page number.
+% APPENDIX:   \appbacklinks{target-label}
+%   Prints "Back to main text:" followed by a clickable entry for every
+%   place in the main text that used \appref for this item. Nothing
+%   needs to be maintained by hand: new mentions appear automatically
+%   after the next compile.
+% =====================================================================
+\makeatletter
+\newcounter{appsrc}
+\def\appref@where{Section~\ifnum\value{subsection}>0 \thesubsection\else\thesection\fi}
+% Read back from the .aux file: one entry per main-text mention.
+\newcommand{\apprefsource}[3]{%
+  \ifcsname appsrc@seen@#1@#3@\endcsname\else
+    \expandafter\gdef\csname appsrc@seen@#1@#3@\endcsname{}%
+    \csgappto{appsrc@list@#1}{\appsrc@item{#2}{#3}}%
+  \fi}
+\NewDocumentCommand{\appref}{s m m}{%
+  \stepcounter{appsrc}%
+  \edef\appsrc@id{appsrc-\arabic{appsrc}}%
+  \Hy@raisedlink{\hypertarget{\appsrc@id}{}}%
+  \edef\appsrc@do{\noexpand\label{\appsrc@id}}\appsrc@do
+  \begingroup
+    \let\protect\noexpand
+    \edef\appsrc@where{\appref@where}%
+    \edef\appsrc@do{%
+      \noexpand\protected@write\noexpand\@auxout{}{%
+        \string\apprefsource{#2}{\appsrc@id}{\unexpanded\expandafter{\appsrc@where}}}}%
+  \expandafter\endgroup\appsrc@do
+  \hyperref[#2]{\textcolor{LCDeep}{#3}}%
+  \IfBooleanF{#1}{\nobreak\hspace{.25em}{\footnotesize(p.\,\pageref*{#2})}}%
+}
+\newcommand{\setapprefwhere}[1]{\def\appref@where{#1}}
+\newcommand{\appsrc@item}[2]{%
+  \appsrc@sep\hyperlink{#1}{#2, p.\,\pageref*{#1}}\def\appsrc@sep{\enspace\textbullet\enspace}}
+\newcommand{\appbacklinks}[1]{%
+  \ifcsname appsrc@list@#1\endcsname
+    \par\smallskip{\small\color{LCDeep}\RaggedRight
+      \textbf{$\hookleftarrow$\enspace Back to main text:}\enspace
+      \def\appsrc@sep{}\csname appsrc@list@#1\endcsname\par}\medskip
+  \fi}
+\makeatother
+
+% Per-solution navigation. The solution box records its own title so that
+% links made inside it are listed under that title in the appendix.
 \newcommand{\solutionmeta}[3]{%
-  \hypertarget{solution:#1}{}\par\smallskip
+  \phantomsection\hypertarget{solution:#1}{}\label{solution:#1}\par\smallskip
   {\small\textbf{Proposed target audience:} #2\par
-  \textcolor{LCDeep}{#3\par}}
+  {\color{LCDeep}#3\par}}
   \smallskip\noindent
   \textcolor{LCDeep!35!white}{\rule{\linewidth}{.4pt}}\par\smallskip
 }
-\newcommand{\solutionreturn}[2]{\hyperlink{solution:#1}{#2}}
+\newcommand{\solutionreturn}[2]{\hyperlink{solution:#1}{\textcolor{LCDeep}{#2}}\nobreak\hspace{.25em}{\footnotesize(p.\,\pageref*{solution:#1})}}
+% Short clickable link to a solution box, e.g. in tables.
+\newcommand{\solref}[2]{\hyperlink{solution:#1}{\textcolor{LCDeep}{#2}}}
+% Kept for compatibility with older files; the appendix now uses \appbacklinks.
 \newcommand{\backtosolutions}[1]{%
   \par\smallskip{\small\textcolor{LCDeep}{\textbf{Return to results:} #1}}\par\medskip
 }

@@ -27,39 +27,124 @@
   {\end{minipage}\par}
 
 
+% ---------------------------------------------------------------------
+% Appendix navigation helpers
+% \hypothesistablestart{caption}{label}: caption, label and back-links for a
+%   hypothesis table, kept on the same page as its first record.
+% \objectivecontents{1|2|3}: clickable "In this appendix" box.
+% ---------------------------------------------------------------------
+\newcommand{\hypothesistablestart}[2]{%
+  \par\Needspace{16\baselineskip}%
+  \captionof{table}{#1}\label{#2}%
+  \appbacklinks{#2}\nopagebreak}
+\newcommand{\appitem}[3][0pt]{% [indent] label, text
+  \par\noindent\hspace*{#1}\hyperref[#2]{#3}\nobreak\dotfill\nobreak\hyperref[#2]{p.\,\pageref*{#2}}}
+\newcommand{\appgroup}[1]{\par\smallskip\noindent{\bfseries\color{ObjectiveInk}#1}}
+\newenvironment{appcontentsbox}{%
+  \begin{tcolorbox}[enhanced,breakable,arc=0pt,boxrule=0pt,
+    colback=Objective!6!white,borderline west={2.5pt}{0pt}{Objective},
+    left=4mm,right=4mm,top=2mm,bottom=2.5mm,before skip=4pt,after skip=10pt]
+  \small{\bfseries\color{ObjectiveInk}In this appendix}\par\smallskip}
+  {\end{tcolorbox}}
+\newcommand{\objectivecontents}[1]{%
+  \ifcase#1\or
+  \begin{appcontentsbox}
+  \appitem{app:quality-blocks-conditions}{Development conditions and potential partners}
+  \appgroup{Making quality achievable and visible}
+  \appitem[1.2em]{tab:produce-verify-quality-hypotheses}{Certification support, production instructions and certified-block signage: hypotheses (Table~\ref*{tab:produce-verify-quality-hypotheses})}
+  \appitem[1.2em]{app:production-instructions}{Production instructions: full-size visuals (Figures~\ref*{fig:blockyard-instructions-detail}--\ref*{fig:blockyard-checklist-detail})}
+  \appgroup{Turning verified quality into customer demand}
+  \appitem[1.2em]{tab:demand-quality-hypotheses}{Educational materials and quality ambassadors: hypotheses (Table~\ref*{tab:demand-quality-hypotheses})}
+  \appitem[1.2em]{app:quality-poster}{Educational materials: illustrative poster (Figure~\ref*{fig:quality-poster-detail})}
+  \appitem[1.2em]{app:mason-day}{Mason Day: concept and hypotheses (Table~\ref*{tab:mason-day-hypotheses})}
+  \end{appcontentsbox}
+  \or
+  \begin{appcontentsbox}
+  \appitem{app:lc3-awareness-conditions}{Development conditions and potential partners}
+  \appitem{app:lc3-messaging}{Potential \LCThree{} messaging themes (Table~\ref*{tab:lc3-messages})}
+  \appgroup{Making \LCThree{} recognisable}
+  \appitem[1.2em]{app:elsie}{Elsie (Figure~\ref*{fig:elsie-moodboard-detail}, Table~\ref*{tab:elsie-hypotheses})}
+  \appitem[1.2em]{app:educational-packaging}{Cement packaging (Figure~\ref*{fig:LC3 educational packaging-detail}, Table~\ref*{tab:packaging-hypotheses})}
+  \appgroup{Bringing \LCThree{} into everyday life}
+  \appitem[1.2em]{app:billboard}{Billboards (Figure~\ref*{fig:Billboard campaign-detail}, Table~\ref*{tab:billboard-hypotheses})}
+  \appitem[1.2em]{app:landmark-competition}{Community competition (Figure~\ref*{fig:Community landmark competition-detail}, Table~\ref*{tab:landmark-hypotheses})}
+  \appitem[1.2em]{app:cultural-event}{Cultural events (Figure~\ref*{fig:Cultural-event activation-detail}, Table~\ref*{tab:cultural-event-hypotheses})}
+  \appgroup{Giving block-makers a reason to try \LCThree{}}
+  \appitem[1.2em]{app:golden-ticket}{Golden Ticket campaign (Figure~\ref*{fig:golden-ticket-detail}, Table~\ref*{tab:golden-ticket-hypotheses})}
+  \end{appcontentsbox}
+  \or
+  \begin{appcontentsbox}
+  \appitem{app:repeat-purchases-conditions}{Development conditions and potential partners}
+  \appgroup{Rewarding continued use}
+  \appitem[1.2em]{app:lc3-loyalty}{Producer-led loyalty programme (Figures~\ref*{fig:loyalty-app-detail}--\ref*{fig:loyalty-stamp-card-detail}, Table~\ref*{tab:loyalty-hypotheses})}
+  \end{appcontentsbox}
+  \fi}
+
 \normalcontext
-\section*{Guide to the supporting material}\label{app:Targets Intervention}
-The index below links the proposed target audiences to the creative concepts in the results and their supporting hypotheses. The audiences are provisional; local research should confirm which groups to prioritise. Potential implementation partners and responsibilities are described in Appendices~\ref{app:quality-blocks}--\ref{app:repeat-purchases}.
-\begin{longtable}{@{}p{.38\linewidth}p{.35\linewidth}p{.20\linewidth}@{}}
-\caption{Target audiences and navigation for the proposed creative solutions.}\label{tab:solution-index}\\
-\toprule\textbf{Solution in results} & \textbf{Proposed target audience} & \textbf{Validation material}\\\midrule\endfirsthead
-\toprule\textbf{Solution in results} & \textbf{Proposed target audience} & \textbf{Validation material}\\\midrule\endhead
-\multicolumn{3}{@{}l}{\textbf{Objective 1}}\\\midrule
-\solutionreturn{cert}{Making GSA product certification more accessible} & Block-makers / yard owners & Table~\ref{tab:produce-verify-quality-hypotheses} \\ \addlinespace
-\solutionreturn{guides}{Illustrated block-making instructions and production checklists} & Block-makers and production workers & Table~\ref{tab:produce-verify-quality-hypotheses} \\ \addlinespace
-\solutionreturn{signs}{Signs for GSA-certified blocks} & Masons and homeowners & Table~\ref{tab:produce-verify-quality-hypotheses} \\ \addlinespace
-\solutionreturn{posters}{Educational posters and videos} & Homeowners and masons & Table~\ref{tab:demand-quality-hypotheses} \\ \addlinespace
-\solutionreturn{mason}{Mason Day} & Masons & Table~\ref{tab:mason-day-hypotheses} \\ \addlinespace
-\solutionreturn{ambassadors}{Local quality ambassadors} & Homeowners and masons & Table~\ref{tab:demand-quality-hypotheses} \\ \addlinespace
+\phantomsection
+\section*{Guide to the appendix}\label{app:Targets Intervention}\label{app:lc3-guide}
+\addcontentsline{toc}{subsection}{Guide to the appendix}
+\appbacklinks{app:lc3-guide}
+
+\begin{tcolorbox}[reportbox,colback=LCPaper,borderline west={3pt}{0pt}{LCDeep}]
+\small\textbf{How to use this appendix.}
+Links are shown in \textcolor{LCDeep}{teal}, and the lines of each contents list are clickable too. Page numbers in brackets, such as (p.\,\pageref*{tab:solution-index}), show where a link leads, so the appendix also works in print.
+Every appendix section, table and full-size figure that the main text mentions ends with a
+\textcolor{LCDeep}{\textbf{$\hookleftarrow$\enspace Back to main text}} line. It links to every place where the item is discussed.
+To return to the exact spot you came from, you can also use your PDF viewer's back command
+(Alt\,+\,$\leftarrow$ on Windows, \textsf{Cmd}\,+\,[ on Mac).
+\end{tcolorbox}
+
+\subsection*{What the appendix contains}
+\begingroup\small
+\appitem{app:block-decarbonisation}{\textbf{Appendix~\ref*{app:block-decarbonisation}}\enspace Technical and market background}
+\appitem{app:quality-blocks}{\textbf{Appendix~\ref*{app:quality-blocks}}\enspace Objective~1: Create a market for quality blocks}
+\appitem{app:lc3-awareness}{\textbf{Appendix~\ref*{app:lc3-awareness}}\enspace Objective~2: Build awareness and encourage trial of \LCThree{}}
+\appitem{app:repeat-purchases}{\textbf{Appendix~\ref*{app:repeat-purchases}}\enspace Objective~3: Encourage repeat purchases of \LCThree{}}
+\appitem{app:strategic-alignment}{\textbf{Appendix~\ref*{app:strategic-alignment}}\enspace Strategic alignment with Swisscontact}
+\par\endgroup
+
+\medskip
+Appendices~\ref{app:quality-blocks}--\ref{app:repeat-purchases} follow the same order as the results. Each opens with the conditions for further development and potential partners, then presents each solution with its full-size illustration (where one exists) and its hypotheses table. Each hypotheses table sets out how to test each hypothesis, the KPI and who measures it, and what to do if it is or is not validated.
+
+\clearpage
+\subsection*{Find a solution}
+Table~\ref{tab:solution-index} lists the thirteen solutions using the names in Figure~\ref{fig:report structure}. Click a solution to return to its description in the results, or click a table or figure number to open the supporting material. The target audiences are provisional; local research should confirm which groups to prioritise.
+\appbacklinks{tab:solution-index}
+
+\begingroup\small
+\setlength{\LTpre}{4pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.30\linewidth}>{\RaggedRight\arraybackslash}p{.27\linewidth}>{\RaggedRight\arraybackslash}p{.17\linewidth}>{\RaggedRight\arraybackslash}p{.18\linewidth}@{}}
+\caption{Where to find each solution in the results and in the appendix.}\label{tab:solution-index}\\
+\toprule\textbf{Solution (results page)} & \textbf{Proposed target audience} & \textbf{Hypotheses} & \textbf{Full-size visual}\\\midrule\endfirsthead
+\toprule\textbf{Solution (results page)} & \textbf{Proposed target audience} & \textbf{Hypotheses} & \textbf{Full-size visual}\\\midrule\endhead
+\multicolumn{4}{@{}l}{\textbf{\textcolor{ObjOne}{Objective 1: Create a market for quality blocks}}}\\\midrule
+\solutionreturn{cert}{Certification support} & Block-makers / yard owners & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & --- \\ \addlinespace
+\solutionreturn{guides}{Production instructions} & Block-makers and production workers & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & \hyperref[fig:blockyard-instructions-detail]{\textcolor{LCDeep}{Figs.~\ref*{fig:blockyard-instructions-detail}}}, \hyperref[fig:blockyard-checklist-detail]{\textcolor{LCDeep}{\ref*{fig:blockyard-checklist-detail}}} \\ \addlinespace
+\solutionreturn{signs}{Certified-block signage} & Masons and homeowners & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & --- \\ \addlinespace
+\solutionreturn{posters}{Educational materials} & Homeowners and masons & \hyperref[tab:demand-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:demand-quality-hypotheses}}} & \hyperref[fig:quality-poster-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:quality-poster-detail}}} \\ \addlinespace
+\solutionreturn{mason}{Mason Day} & Masons & \hyperref[tab:mason-day-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:mason-day-hypotheses}}} & --- \\ \addlinespace
+\solutionreturn{ambassadors}{Quality ambassadors} & Homeowners and masons & \hyperref[tab:demand-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:demand-quality-hypotheses}}} & --- \\ \addlinespace
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Objective 2}}\\\midrule
-\solutionreturn{elsie}{Elsie: An LC3 mascot} & Retailers, block-makers, masons and homeowners & Table~\ref{tab:elsie-hypotheses} \\ \addlinespace
-\solutionreturn{packaging}{Educational cement packaging} & Retailers and block-makers & Table~\ref{tab:packaging-hypotheses} \\ \addlinespace
-\solutionreturn{billboards}{Roadside billboard campaigns} & Prospective homeowners (other audiences to be tested) & Table~\ref{tab:billboard-hypotheses} \\ \addlinespace
-\solutionreturn{landmark}{Community landmark competition} & Communities, block-makers and masons & Table~\ref{tab:landmark-hypotheses} \\ \addlinespace
-\solutionreturn{culture}{Cultural-event activation} & Prospective homeowners, including the diaspora & Table~\ref{tab:cultural-event-hypotheses} \\ \addlinespace
-\solutionreturn{ticket}{Golden Ticket campaign} & First-time LC3 block-makers & Table~\ref{tab:golden-ticket-hypotheses} \\ \addlinespace
+\multicolumn{4}{@{}l}{\textbf{\textcolor{ObjTwo}{Objective 2: Build awareness and encourage trial of \LCThree{}}}}\\\midrule
+\solutionreturn{elsie}{Elsie} & Retailers, block-makers, masons and homeowners & \hyperref[tab:elsie-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:elsie-hypotheses}}} & \hyperref[fig:elsie-moodboard-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:elsie-moodboard-detail}}} \\ \addlinespace
+\solutionreturn{packaging}{Cement packaging} & Retailers and block-makers & \hyperref[tab:packaging-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:packaging-hypotheses}}} & \hyperref[fig:LC3 educational packaging-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:LC3 educational packaging-detail}}} \\ \addlinespace
+\solutionreturn{billboards}{Billboards} & Prospective homeowners (other audiences to be tested) & \hyperref[tab:billboard-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:billboard-hypotheses}}} & \hyperref[fig:Billboard campaign-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Billboard campaign-detail}}} \\ \addlinespace
+\solutionreturn{landmark}{Community competition} & Communities, block-makers and masons & \hyperref[tab:landmark-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:landmark-hypotheses}}} & \hyperref[fig:Community landmark competition-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Community landmark competition-detail}}} \\ \addlinespace
+\solutionreturn{culture}{Cultural events} & Prospective homeowners, including the diaspora & \hyperref[tab:cultural-event-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:cultural-event-hypotheses}}} & \hyperref[fig:Cultural-event activation-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Cultural-event activation-detail}}} \\ \addlinespace
+\solutionreturn{ticket}{Golden Ticket campaign} & Block-makers who have not yet bought \LCThree{} & \hyperref[tab:golden-ticket-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:golden-ticket-hypotheses}}} & \hyperref[fig:golden-ticket-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:golden-ticket-detail}}} \\ \addlinespace
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Objective 3}}\\\midrule
-\solutionreturn{loyalty}{A producer-led loyalty programme} & Block-makers making repeat LC3 purchases & Table~\ref{tab:loyalty-hypotheses} \\ \addlinespace
-\midrule
+\multicolumn{4}{@{}l}{\textbf{\textcolor{ObjThreeInk}{Objective 3: Encourage repeat purchases of \LCThree{}}}}\\\midrule
+\solutionreturn{loyalty}{Producer-led loyalty programme} & Block-makers making repeat \LCThree{} purchases & \hyperref[tab:loyalty-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:loyalty-hypotheses}}} & \hyperref[fig:loyalty-app-detail]{\textcolor{LCDeep}{Figs.~\ref*{fig:loyalty-app-detail}}}, \hyperref[fig:loyalty-stamp-card-detail]{\textcolor{LCDeep}{\ref*{fig:loyalty-stamp-card-detail}}} \\
 \bottomrule\end{longtable}
+\endgroup
 
 
 
 \clearpage
 \section{Technical and market background}
 \label{app:block-decarbonisation}\label{app:decarbonisation}
+\appbacklinks{app:block-decarbonisation}
 \subsection{Decarbonisation potential of concrete block production}
 
 The figure below illustrates how the adoption of LC3,
@@ -86,10 +171,11 @@ Ghana's concrete block industry.
 % Requires booktabs, tabularx, and array (for the table).
 \subsection{LC\textsuperscript{3} products and cement strength classes in Ghana}
 \label{app:cement-products}\label{app:lc3-products}
+\appbacklinks{app:cement-products}
 
 Cement strength classes describe compressive strength measured on standardised mortar specimens, rather than on finished concrete blocks. The numerical classes 32.5 and 42.5 indicate minimum compressive strengths at 28 days, expressed in MPa. The letters N and R indicate normal and high early strength, respectively~\cite{cement-strength-classes,heidelberg-strength-classes}. The strength of a finished block also depends on its material proportions, aggregates, water content, compaction and curing.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \small
     \caption{Documented LC3 products and production status in Ghana.}
@@ -113,7 +199,11 @@ The reported preference for the 42.5 strength class does not establish that a lo
 \objectivecontext{1}\section{Objective 1: Create a market for quality blocks}
 \label{app:quality-blocks}
 
+\objectivecontents{1}
+
 \subsection{Development conditions and potential partners}
+\label{app:quality-blocks-conditions}
+\appbacklinks{app:quality-blocks-conditions}
 \subsubsection*{Making quality achievable and visible}
 Further research and pilot testing should address
 the following questions:
@@ -221,9 +311,10 @@ trade-offs.
 
 
 \subsection{Making quality achievable and visible}
-\subsubsection{Hypotheses to action}
-\Needspace{8\baselineskip}\captionof{table}{Produce and Verify Quality: Hypotheses to Action}\label{tab:produce-verify-quality-hypotheses}
-\backtosolutions{\solutionreturn{cert}{Making GSA product certification more accessible}; \solutionreturn{guides}{Illustrated block-making instructions and production checklists}; \solutionreturn{signs}{Signs for GSA-certified blocks}}
+\label{app:lever-quality-visible}
+\subsubsection{Certification support, production instructions and certified-block signage: hypotheses}
+\label{app:quality-visible-hypotheses}
+\hypothesistablestart{Hypotheses to test: certification support, production instructions and certified-block signage}{tab:produce-verify-quality-hypotheses}
 \hypothesisrecord{\textbf{H1:} Yards receiving training, illustrated instructions and checklists produce a higher share of blocks meeting quality standards than yards using their usual practices.}{Compare before--after changes in supported yards with changes in comparable unsupported yards.}{\textbf{KPI:} Difference in conformity gains between groups, in percentage points. \par
 \textbf{Lead:} Technical partners, GSA, the University of Ghana, Swisscontact and blockyards.}{Extend the support package to additional yards.}{Investigate barriers, adapt the support package and retest.}
 
@@ -237,7 +328,8 @@ trade-offs.
 \textbf{Lead:} GSA, with technical partners, the University of Ghana, Swisscontact and blockyards.}{Agree on a sustainable service-delivery and funding model.}{Adjust service arrangements, fees or funding before expansion.}
 
 
-\par\medskip
+\subsubsection{Production instructions: full-size visuals}
+\label{app:production-instructions}
 \noindent
 \begin{minipage}{\linewidth}
     \centering
@@ -253,7 +345,7 @@ trade-offs.
     {Sections/Images/Blockyard_Production_Instructions.pdf}\par
 \captionof{figure}[Illustrated work instructions for block production (detail)]{Illustrated work instructions for block production.}
 \label{fig:blockyard-instructions-detail}
-\backtosolutions{\solutionreturn{guides}{Illustrated block-making instructions and production checklists}}
+\appbacklinks{fig:blockyard-instructions-detail}
 
 \smallskip
 
@@ -261,13 +353,14 @@ trade-offs.
     {Sections/Images/Blockyard_Batch_Checklist.pdf}\par
 \captionof{figure}[Batch checklist for block production (detail)]{Batch checklist for block production.}
 \label{fig:blockyard-checklist-detail}
-\backtosolutions{\solutionreturn{guides}{Illustrated block-making instructions and production checklists}}
+\appbacklinks{fig:blockyard-checklist-detail}
 \end{minipage}\par
 
 \subsection{Turning verified quality into customer demand}
-\subsubsection{Educational communication and quality ambassadors}
-\Needspace{8\baselineskip}\captionof{table}{Demand Quality: Hypotheses to Action}\label{tab:demand-quality-hypotheses}
-\backtosolutions{\solutionreturn{posters}{Educational posters and videos}; \solutionreturn{ambassadors}{Local quality ambassadors}}
+\label{app:lever-customer-demand}
+\subsubsection{Educational materials and quality ambassadors: hypotheses}
+\label{app:demand-quality}
+\hypothesistablestart{Hypotheses to test: educational materials and quality ambassadors}{tab:demand-quality-hypotheses}
 \hypothesisrecord{\textbf{H1:} Explanations of block quality improve homeowners’ and masons’ understanding of verified block quality.}{Compare before-and-after changes in understanding between audiences receiving the explanations and comparable audiences who do not.}{\textbf{KPI:} Difference in understanding gains between groups. \par
 \textbf{Lead:} Research partner, with GSA reviewing the content.}{Use the tested explanations in buyer outreach.}{Simplify the content or change its format or messenger.}
 
@@ -279,7 +372,7 @@ trade-offs.
 
 
 \begin{appendixfigureblock}
-\subsubsection{Illustrative poster on block quality}
+\subsubsection{Educational materials: illustrative poster}
 \label{app:quality-poster}
     \begingroup
 \centering
@@ -289,12 +382,13 @@ trade-offs.
 An initial concept for audience testing, requiring
 technical review of its explanations and example results.}
 \label{fig:quality-poster-detail}
-\backtosolutions{\solutionreturn{posters}{Educational posters and videos}}
+\appbacklinks{fig:quality-poster-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
 \subsubsection{Mason Day}
 \label{app:mason-day}
+\appbacklinks{app:mason-day}
 
 \paragraph{Objective.}
 
@@ -316,8 +410,7 @@ Cement producers could coordinate the event and recruit participants with a maso
 
 
 
-\Needspace{8\baselineskip}\captionof{table}{Mason Day: Hypotheses to Action}\label{tab:mason-day-hypotheses}
-\backtosolutions{\solutionreturn{mason}{Mason Day}}
+\hypothesistablestart{Hypotheses to test: Mason Day}{tab:mason-day-hypotheses}
 \hypothesisrecord{\textbf{H1:} Learning about verified block quality would encourage masons to request quality evidence when choosing suppliers.}{Survey masons on whether learning how quality is verified would influence their supplier choices, and why.}{\textbf{KPI:} Share reporting greater willingness to request evidence, with reasons. \par
 \textbf{Lead:} Cement producers.}{Develop the learning concept for pilot testing.}{Explore what would make verified quality relevant to masons’ decisions.}
 
@@ -336,8 +429,12 @@ Cement producers could coordinate the event and recruit participants with a maso
 \clearpage
 \objectivecontext{2}\section{Objective 2: Build awareness and encourage trial of LC\textsuperscript{3}}
 \label{app:lc3-awareness}
+\appbacklinks{app:lc3-awareness}
+
+\objectivecontents{2}
 
 \subsection{Development conditions and potential partners}
+\label{app:lc3-awareness-conditions}
 
 \paragraph{Communication and audience research.}
 Swisscontact, together with Ghanaian research partners 
@@ -373,9 +470,10 @@ are provided in the following subsections.
 
 \subsection{Potential LC\textsuperscript{3} messaging themes}
 \label{app:lc3-messaging}
+\appbacklinks{app:lc3-messaging}
 
 Table~\ref{tab:lc3-messages} presents illustrative messaging
-themes that could inform the development of \LCthree{}
+themes that could inform the development of \LCThree{}
 communication. Local research should identify which themes
 resonate with different audiences and whether they could
 influence purchasing decisions.
@@ -387,6 +485,7 @@ influence purchasing decisions.
     {Potential LC\textsuperscript{3} messaging themes
     and research questions.}
     \label{tab:lc3-messages}
+    \appbacklinks{tab:lc3-messages}
 
     \begingroup
 
@@ -446,7 +545,7 @@ influence purchasing decisions.
     Building with confidence. &
     Block-makers, masons, homeowners &
     Which performance attributes and forms of quality
-    evidence would strengthen confidence in \LCthree{}? \\
+    evidence would strengthen confidence in \LCThree{}? \\
 
     \hline
 
@@ -503,18 +602,23 @@ diaspora investing in housing.
 
 
 \subsection{Making LC\textsuperscript{3} recognisable}
-\subsubsection{Elsie: An LC\textsuperscript{3} mascot}
-\begingroup
-
-\begin{figure}
+\label{app:lever-recognisable}
+\subsubsection{Elsie}
+\label{app:elsie}
+\begin{appendixfigureblock}
+    \begingroup
     \centering
-    \includegraphics[width=1\linewidth]{Sections//Images/Elsie’s LC3 Communication Toolkit.png}
-    \caption{Illustrative concept of Elsie as a recognisable
+    \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Elsie’s LC3 Communication Toolkit.png}
+    \captionof{figure}[Elsie communication toolkit (detail)]{Illustrative concept of Elsie as a recognisable
     mascot for LC\textsuperscript{3}, supporting product
     recognition and the communication of key messages
     across different stakeholder groups.}
-    \label{fig:placeholder}
-\end{figure}
+    \label{fig:elsie-moodboard-detail}\label{fig:placeholder}
+\appbacklinks{fig:elsie-moodboard-detail}
+    \par\endgroup
+\end{appendixfigureblock}
+
+\begingroup
 
 % Colours from the intervention framework
 % Table formatting
@@ -525,8 +629,7 @@ diaspora investing in housing.
 \arrayrulecolor{LCgreenBorder}
 
 \noindent
-\Needspace{8\baselineskip}\captionof{table}{Elsie as an LC3 Mascot: Hypotheses to Action}\label{tab:elsie-hypotheses}
-\backtosolutions{\solutionreturn{elsie}{Elsie: An LC3 mascot}}
+\hypothesistablestart{Hypotheses to test: Elsie}{tab:elsie-hypotheses}
 \hypothesisrecord{\textbf{H1:} Stakeholders perceive a mascot as a
 credible communication tool for cement.}{Interview block-makers, homeowners and retailers
 using mock-ups conveying identical messages,
@@ -576,7 +679,7 @@ participating cement producers, supported by CWSC.
 
 \endgroup
 
-\subsubsection{Educational cement packaging}
+\subsubsection{Cement packaging}
 \label{app:educational-packaging}
 \begin{appendixfigureblock}
 
@@ -586,7 +689,7 @@ participating cement producers, supported by CWSC.
     \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Packaging Moodboard.png}
     \captionof{figure}[Cement packaging could become an educational tool, combining LC3 product recognition with practical produ (detail)]{Cement packaging could become an educational tool, combining LC3 product recognition with practical production guidance and quality information.}
     \label{fig:LC3 educational packaging-detail}
-\backtosolutions{\solutionreturn{packaging}{Educational cement packaging}}
+\appbacklinks{fig:LC3 educational packaging-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
@@ -604,8 +707,7 @@ participating cement producers, supported by CWSC.
 \arrayrulecolor{LCgreenBorder}
 
 \noindent
-\Needspace{8\baselineskip}\captionof{table}{Educational Cement Packaging: Hypotheses to Action}\label{tab:packaging-hypotheses}
-\backtosolutions{\solutionreturn{packaging}{Educational cement packaging}}
+\hypothesistablestart{Hypotheses to test: cement packaging}{tab:packaging-hypotheses}
 \hypothesisrecord{\textbf{H1:} Block-makers notice and consult
 educational information on cement packaging.}{Observe purchasing and production practices;
 interview block-makers about their use of
@@ -677,7 +779,8 @@ producers would determine next steps based on the findings.
 \endgroup
 
 \subsection{Bringing LC\textsuperscript{3} into everyday life}
-\subsubsection{Roadside billboard campaigns}
+\label{app:lever-everyday-life}
+\subsubsection{Billboards}
 \label{app:billboard}
 \begin{appendixfigureblock}
 
@@ -687,7 +790,7 @@ producers would determine next steps based on the findings.
     \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Billboard campaign.png}
     \captionof{figure}[Illustrative LC3 billboard campaign targeting prospective homeowners through the aspiration of building a (detail)]{Illustrative LC3 billboard campaign targeting prospective homeowners through the aspiration of building a lasting family home. The choice of audience, messaging and design would depend on local research, technical validation and producer approval.}
     \label{fig:Billboard campaign-detail}
-\backtosolutions{\solutionreturn{billboards}{Roadside billboard campaigns}}
+\appbacklinks{fig:Billboard campaign-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
@@ -705,8 +808,7 @@ producers would determine next steps based on the findings.
 \arrayrulecolor{LCgreenBorder}
 
 \noindent
-\Needspace{8\baselineskip}\captionof{table}{Roadside Billboard Campaign: Hypotheses to Action}\label{tab:billboard-hypotheses}
-\backtosolutions{\solutionreturn{billboards}{Roadside billboard campaigns}}
+\hypothesistablestart{Hypotheses to test: billboards}{tab:billboard-hypotheses}
 \hypothesisrecord{\textbf{H1:} Billboard exposure increases
 enquiries or requests for LC3 cement and blocks.}{Track enquiries at participating retailers and
 block-yards before and during the pilot;
@@ -775,7 +877,7 @@ next steps based on the findings.
 
 \endgroup
 
-\subsubsection{Community landmark competition}
+\subsubsection{Community competition}
 \label{app:landmark-competition}
 \begin{appendixfigureblock}
 
@@ -785,12 +887,14 @@ next steps based on the findings.
     \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/Community building.png}
     \captionof{figure}[Community landmark competitions could bring LC3 into public spaces, creating opportunities for local enga (detail)]{Community landmark competitions could bring LC3 into public spaces, creating opportunities for local engagement and product awareness.}
     \label{fig:Community landmark competition-detail}
-\backtosolutions{\solutionreturn{landmark}{Community landmark competition}}
+\appbacklinks{fig:Community landmark competition-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
 
 
+\phantomsection
+\label{app:landmark-hypotheses}
 \begingroup
 
 \small
@@ -800,8 +904,7 @@ next steps based on the findings.
 \arrayrulecolor{LCgreenBorder}
 
 \noindent
-\Needspace{8\baselineskip}\captionof{table}{Community Landmark Competition: Hypotheses to Action}\label{tab:landmark-hypotheses}
-\backtosolutions{\solutionreturn{landmark}{Community landmark competition}}
+\hypothesistablestart{Hypotheses to test: community competition}{tab:landmark-hypotheses}
 \hypothesisrecord{\textbf{H1:} The competition and its publicity
 increase LC3 awareness and recognition.}{Conduct pre- and post-campaign surveys;
 monitor publicity and social media engagement.}{\textbf{KPIs:} Change in correct LC3 recognition;
@@ -865,7 +968,7 @@ next steps based on the findings.
 
 \endgroup
 
-\subsubsection{Cultural-event activation}
+\subsubsection{Cultural events}
 \label{app:cultural-event}
 \begin{appendixfigureblock}
 
@@ -875,7 +978,7 @@ next steps based on the findings.
     \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections//Images/DJ booth.png}
     \captionof{figure}[Cultural-event activations could introduce LC3 to new audiences, including diaspora members considering h (detail)]{Cultural-event activations could introduce LC3 to new audiences, including diaspora members considering housing investments in Ghana.}
     \label{fig:Cultural-event activation-detail}
-\backtosolutions{\solutionreturn{culture}{Cultural-event activation}}
+\appbacklinks{fig:Cultural-event activation-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
@@ -892,8 +995,7 @@ next steps based on the findings.
 \arrayrulecolor{LCgreenBorder}
 
 \noindent
-\Needspace{8\baselineskip}\captionof{table}{Cultural Event Promoting LC3: Hypotheses to Action}\label{tab:cultural-event-hypotheses}
-\backtosolutions{\solutionreturn{culture}{Cultural-event activation}}
+\hypothesistablestart{Hypotheses to test: cultural events}{tab:cultural-event-hypotheses}
 \hypothesisrecord{\textbf{H1:} Using Ghanaian cultural events
 to promote LC3 improves perceptions of
 the material.}{Compare reactions to a conventional LC3 display
@@ -958,6 +1060,7 @@ interest and feasibility.
 \endgroup
 
 \subsection{Giving block-makers a reason to try LC\textsuperscript{3}}
+\label{app:lever-first-trial}
 \subsubsection{Golden Ticket campaign}
 \label{app:golden-ticket}
 \begin{appendixfigureblock}
@@ -968,7 +1071,7 @@ interest and feasibility.
     \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/The Golden Ticket .png}
     \captionof{figure}[A Golden Ticket campaign could encourage first-time LC3 purchases by offering block-makers the opportunit (detail)]{A Golden Ticket campaign could encourage first-time LC3 purchases by offering block-makers the opportunity to win practical business rewards.}
     \label{fig:golden-ticket-detail}
-\backtosolutions{\solutionreturn{ticket}{Golden Ticket campaign}}
+\appbacklinks{fig:golden-ticket-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
@@ -986,8 +1089,7 @@ interest and feasibility.
 \arrayrulecolor{LCgreenBorder}
 
 \noindent
-\Needspace{8\baselineskip}\captionof{table}{Golden Ticket Campaign: Hypotheses to Action}\label{tab:golden-ticket-hypotheses}
-\backtosolutions{\solutionreturn{ticket}{Golden Ticket campaign}}
+\hypothesistablestart{Hypotheses to test: Golden Ticket campaign}{tab:golden-ticket-hypotheses}
 \hypothesisrecord{\textbf{H1:} A Golden Ticket campaign gives
 block-makers an additional reason to try LC3.}{Present the concept to block-makers who do not
 currently buy LC3. Explain winning chances and
@@ -1044,8 +1146,12 @@ Further development would largely depend on producers’ willingness to support 
 \clearpage
 \objectivecontext{3}\section{Objective 3: Encourage repeat purchases of LC\textsuperscript{3}}
 \label{app:repeat-purchases}
+\appbacklinks{app:repeat-purchases}
+
+\objectivecontents{3}
 
 \subsection{Development conditions and potential partners}
+\label{app:repeat-purchases-conditions}
 \subsubsection*{Repeat purchases and loyalty}
 Before a pilot, the following hypotheses should be tested:
 
@@ -1056,13 +1162,14 @@ Before a pilot, the following hypotheses should be tested:
     \item \textbf{Commercial feasibility:} Would cement producers be willing to fund and manage the programme, and could additional sales justify reward and administration costs?
 \end{itemize}
 
-The \textit{Loyalty Programme: Hypotheses to Action} table in Appendix~\ref{app:loyalty-hypotheses} details how these hypotheses could be tested, with proposed KPIs, measurement responsibilities and next steps. Findings should inform whether to proceed with a pilot and, if so, its design, budget and success criteria.
+Table~\ref{tab:loyalty-hypotheses} in Appendix~\ref{app:lc3-loyalty} details how these hypotheses could be tested, with proposed KPIs, measurement responsibilities and next steps. Findings should inform whether to proceed with a pilot and, if so, its design, budget and success criteria.
 
 \textbf{Potential partners and responsibilities.} The sales and marketing teams of CBI Ghana and/or Ghacem could assess the programme’s commercial potential and lead its development through the producer-led sales and advisory channel. Swisscontact and local research partners could support testing with block-makers. If a pilot is pursued, the producer’s sales team could enrol yards, verify purchases, manage records and coordinate rewards. The producer would first need to assess costs, confirm a workable tracking method and agree on a pilot budget and success criteria.
 
 
 \subsection{Rewarding continued use}
-\subsubsection{LC\textsuperscript{3} loyalty programme}
+\label{app:lever-continued-use}
+\subsubsection{Producer-led loyalty programme}
 \label{app:lc3-loyalty}
 \begin{appendixfigureblock}[0.60]
 
@@ -1072,7 +1179,7 @@ The \textit{Loyalty Programme: Hypotheses to Action} table in Appendix~\ref{app:
     \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/LoyaltyApp.png}
     \captionof{figure}[A digital loyalty programme could incentivise repeat LC3 purchases by linking purchasing behaviour to equ (detail)]{A digital loyalty programme could incentivise repeat LC3 purchases by linking purchasing behaviour to equipment, training, and other rewards. The image is a mock-up of a digital LC3 loyalty programme. The interface and reward options are conceptual.}
     \label{fig:loyalty-app-detail}
-\backtosolutions{\solutionreturn{loyalty}{A producer-led loyalty programme}}
+\appbacklinks{fig:loyalty-app-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
@@ -1082,7 +1189,7 @@ The \textit{Loyalty Programme: Hypotheses to Action} table in Appendix~\ref{app:
     \includegraphics[width=\linewidth, height=\appendixfiguremaxheight, keepaspectratio]{Sections/Images/Loyalty Stamp.jpg}
     \captionof{figure}[A physical sticker-based loyalty programme offers a low-tech alternative for rewarding repeat LC3 purchas (detail)]{A physical sticker-based loyalty programme offers a low-tech alternative for rewarding repeat LC3 purchases.}
     \label{fig:loyalty-stamp-card-detail}
-\backtosolutions{\solutionreturn{loyalty}{A producer-led loyalty programme}}
+\appbacklinks{fig:loyalty-stamp-card-detail}
     \par\endgroup
 \end{appendixfigureblock}
 
@@ -1091,8 +1198,7 @@ The \textit{Loyalty Programme: Hypotheses to Action} table in Appendix~\ref{app:
 \phantomsection
 \label{app:loyalty-hypotheses}
 
-\Needspace{8\baselineskip}\captionof{table}{Loyalty Programme: Hypotheses to Action}\label{tab:loyalty-hypotheses}
-\backtosolutions{\solutionreturn{loyalty}{A producer-led loyalty programme}}
+\hypothesistablestart{Hypotheses to test: producer-led loyalty programme}{tab:loyalty-hypotheses}
 \hypothesisrecord{\textbf{H1:} A loyalty programme gives block-makers a reason to keep buying LC3.}{Explain the concept to the target audience. Ask whether it would influence future purchases, why, and under what conditions.}{\textbf{KPIs:} Share expressing interest and reasons for continued purchasing. \par
 \textbf{Lead:} Cement producers.}{Develop a concrete programme for pilot testing.}{Identify barriers and adapt or reconsider the concept.}
 
@@ -1110,6 +1216,7 @@ The \textit{Loyalty Programme: Hypotheses to Action} table in Appendix~\ref{app:
 
 \clearpage
 \normalcontext\section{Strategic alignment with Swisscontact}\label{app:strategic-alignment}
+\appbacklinks{app:strategic-alignment}
 \subsection{Swisscontact's Theory of Change}
 \begin{appendixfigureblock}[0.60]
     \begingroup
