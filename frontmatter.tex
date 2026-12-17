@@ -55,6 +55,13 @@ into sustained market uptake in Ghana.
 % ==================================================
 
 \clearpage
+% Everything from here to the end of the List of Abbreviations is built
+% as ONE unbreakable box, so it can never be split across pages.
+% If later edits make it taller than a page, it is scaled down
+% automatically to fit instead of spilling onto the next page.
+\noindent
+\begin{adjustbox}{minipage=\textwidth, max totalheight=\textheight, valign=t}
+\phantomsection
 \section*{Project Context and Partners}
 \addcontentsline{toc}{section}{Project Context and Partners}
 
@@ -139,6 +146,7 @@ strategy and support further research and implementation.
 % LIST OF ABBREVIATIONS
 % ==================================================
 
+\phantomsection
 \section*{List of Abbreviations}
 \addcontentsline{toc}{section}{List of Abbreviations}
 
@@ -190,6 +198,9 @@ WEF & World Economic Forum \\
 \end{tabularx}
 
 \renewcommand{\arraystretch}{1}
+
+\end{adjustbox}
+% End of the single-page block (context, partners, abbreviations)
 
 \clearpage
 
