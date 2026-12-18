@@ -31,7 +31,7 @@
 % Appendix navigation helpers
 % \hypothesistablestart{caption}{label}: caption, label and back-links for a
 %   hypothesis table, kept on the same page as its first record.
-% \objectivecontents{1|2|3}: clickable "In this appendix" box.
+% \appitem[indent]{label}{text}: clickable contents line with page number.
 % ---------------------------------------------------------------------
 \newcommand{\hypothesistablestart}[2]{%
   \par\Needspace{16\baselineskip}%
@@ -39,63 +39,19 @@
   \appbacklinks{#2}\nopagebreak}
 \newcommand{\appitem}[3][0pt]{% [indent] label, text
   \par\noindent\hspace*{#1}\hyperref[#2]{#3}\nobreak\dotfill\nobreak\hyperref[#2]{p.\,\pageref*{#2}}}
-\newcommand{\appgroup}[1]{\par\smallskip\noindent{\bfseries\color{ObjectiveInk}#1}}
-\newenvironment{appcontentsbox}{%
-  \begin{tcolorbox}[enhanced,breakable,arc=0pt,boxrule=0pt,
-    colback=Objective!6!white,borderline west={2.5pt}{0pt}{Objective},
-    left=4mm,right=4mm,top=2mm,bottom=2.5mm,before skip=4pt,after skip=10pt]
-  \small{\bfseries\color{ObjectiveInk}In this appendix}\par\smallskip}
-  {\end{tcolorbox}}
-\newcommand{\objectivecontents}[1]{%
-  \ifcase#1\or
-  \begin{appcontentsbox}
-  \appitem{app:quality-blocks-conditions}{Development conditions and potential partners}
-  \appgroup{Making quality achievable and visible}
-  \appitem[1.2em]{tab:produce-verify-quality-hypotheses}{Certification support, production instructions and certified-block signage: hypotheses (Table~\ref*{tab:produce-verify-quality-hypotheses})}
-  \appitem[1.2em]{app:production-instructions}{Production instructions: full-size visuals (Figures~\ref*{fig:blockyard-instructions-detail}--\ref*{fig:blockyard-checklist-detail})}
-  \appgroup{Turning verified quality into customer demand}
-  \appitem[1.2em]{tab:demand-quality-hypotheses}{Educational materials and quality ambassadors: hypotheses (Table~\ref*{tab:demand-quality-hypotheses})}
-  \appitem[1.2em]{app:quality-poster}{Educational materials: illustrative poster (Figure~\ref*{fig:quality-poster-detail})}
-  \appitem[1.2em]{app:mason-day}{Mason Day: concept and hypotheses (Table~\ref*{tab:mason-day-hypotheses})}
-  \end{appcontentsbox}
-  \or
-  \begin{appcontentsbox}
-  \appitem{app:lc3-awareness-conditions}{Development conditions and potential partners}
-  \appitem{app:lc3-messaging}{Potential \LCThree{} messaging themes (Table~\ref*{tab:lc3-messages})}
-  \appgroup{Making \LCThree{} recognisable}
-  \appitem[1.2em]{app:elsie}{Elsie (Figure~\ref*{fig:elsie-moodboard-detail}, Table~\ref*{tab:elsie-hypotheses})}
-  \appitem[1.2em]{app:educational-packaging}{Cement packaging (Figure~\ref*{fig:LC3 educational packaging-detail}, Table~\ref*{tab:packaging-hypotheses})}
-  \appgroup{Bringing \LCThree{} into everyday life}
-  \appitem[1.2em]{app:billboard}{Billboards (Figure~\ref*{fig:Billboard campaign-detail}, Table~\ref*{tab:billboard-hypotheses})}
-  \appitem[1.2em]{app:landmark-competition}{Community competition (Figure~\ref*{fig:Community landmark competition-detail}, Table~\ref*{tab:landmark-hypotheses})}
-  \appitem[1.2em]{app:cultural-event}{Cultural events (Figure~\ref*{fig:Cultural-event activation-detail}, Table~\ref*{tab:cultural-event-hypotheses})}
-  \appgroup{Giving block-makers a reason to try \LCThree{}}
-  \appitem[1.2em]{app:golden-ticket}{Golden Ticket campaign (Figure~\ref*{fig:golden-ticket-detail}, Table~\ref*{tab:golden-ticket-hypotheses})}
-  \end{appcontentsbox}
-  \or
-  \begin{appcontentsbox}
-  \appitem{app:repeat-purchases-conditions}{Development conditions and potential partners}
-  \appgroup{Rewarding continued use}
-  \appitem[1.2em]{app:lc3-loyalty}{Producer-led loyalty programme (Figures~\ref*{fig:loyalty-app-detail}--\ref*{fig:loyalty-stamp-card-detail}, Table~\ref*{tab:loyalty-hypotheses})}
-  \end{appcontentsbox}
-  \fi}
 
 \normalcontext
 \phantomsection
 \section*{Guide to the appendix}\label{app:Targets Intervention}\label{app:lc3-guide}
 \addcontentsline{toc}{subsection}{Guide to the appendix}
-\appbacklinks{app:lc3-guide}
+{\small\color{LCDeep}\RaggedRight
+\textbf{$\hookleftarrow$\enspace Back to main text:}\enspace\hyperref[sec:introduction]{Introduction, p.\,\pageref*{sec:introduction}}\par}
 
-\begin{tcolorbox}[reportbox,colback=LCPaper,borderline west={3pt}{0pt}{LCDeep}]
+\begin{tcolorbox}[reportbox,colback=LCPaper,borderline west={3pt}{0pt}{LCDeep},top=1.5mm,bottom=1.5mm,before skip=6pt,after skip=8pt]
 \small\textbf{How to use this appendix.}
-Links are shown in \textcolor{LCDeep}{teal}, and the lines of each contents list are clickable too. Page numbers in brackets, such as (p.\,\pageref*{tab:solution-index}), show where a link leads, so the appendix also works in print.
-Every appendix section, table and full-size figure that the main text mentions ends with a
-\textcolor{LCDeep}{\textbf{$\hookleftarrow$\enspace Back to main text}} line. It links to every place where the item is discussed.
-To return to the exact spot you came from, you can also use your PDF viewer's back command
-(Alt\,+\,$\leftarrow$ on Windows, \textsf{Cmd}\,+\,[ on Mac).
+Everything in \textcolor{LCDeep}{teal} is clickable, and page numbers show where each link leads. A \textcolor{LCDeep}{\textbf{$\hookleftarrow$\enspace Back to main text}} line under each item returns you to where it is discussed; your PDF viewer's back command (Alt\,+\,$\leftarrow$ or \textsf{Cmd}\,+\,[) returns you to the exact spot.
 \end{tcolorbox}
 
-\subsection*{What the appendix contains}
 \begingroup\small
 \appitem{app:block-decarbonisation}{\textbf{Appendix~\ref*{app:block-decarbonisation}}\enspace Technical and market background}
 \appitem{app:quality-blocks}{\textbf{Appendix~\ref*{app:quality-blocks}}\enspace Objective~1: Create a market for quality blocks}
@@ -105,34 +61,29 @@ To return to the exact spot you came from, you can also use your PDF viewer's ba
 \par\endgroup
 
 \medskip
-Appendices~\ref{app:quality-blocks}--\ref{app:repeat-purchases} follow the same order as the results. Each opens with the conditions for further development and potential partners, then presents each solution with its full-size illustration (where one exists) and its hypotheses table. Each hypotheses table sets out how to test each hypothesis, the KPI and who measures it, and what to do if it is or is not validated.
+Appendices~\ref{app:quality-blocks}--\ref{app:repeat-purchases} follow the order of the results: development conditions and potential partners first, then each solution with its full-size illustration and hypotheses table. To jump straight to one solution, use Table~\ref{tab:solution-index}; its target audiences are provisional and should be confirmed by local research.
 
-\clearpage
-\subsection*{Find a solution}
-Table~\ref{tab:solution-index} lists the thirteen solutions using the names in Figure~\ref{fig:report structure}. Click a solution to return to its description in the results, or click a table or figure number to open the supporting material. The target audiences are provisional; local research should confirm which groups to prioritise.
-\appbacklinks{tab:solution-index}
-
-\begingroup\small
-\setlength{\LTpre}{4pt}
+\begingroup\footnotesize
+\setlength{\LTpre}{8pt}\renewcommand{\arraystretch}{1.25}
 \begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.30\linewidth}>{\RaggedRight\arraybackslash}p{.27\linewidth}>{\RaggedRight\arraybackslash}p{.17\linewidth}>{\RaggedRight\arraybackslash}p{.18\linewidth}@{}}
 \caption{Where to find each solution in the results and in the appendix.}\label{tab:solution-index}\\
 \toprule\textbf{Solution (results page)} & \textbf{Proposed target audience} & \textbf{Hypotheses} & \textbf{Full-size visual}\\\midrule\endfirsthead
 \toprule\textbf{Solution (results page)} & \textbf{Proposed target audience} & \textbf{Hypotheses} & \textbf{Full-size visual}\\\midrule\endhead
 \multicolumn{4}{@{}l}{\textbf{\textcolor{ObjOne}{Objective 1: Create a market for quality blocks}}}\\\midrule
-\solutionreturn{cert}{Certification support} & Block-makers / yard owners & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & --- \\ \addlinespace
-\solutionreturn{guides}{Production instructions} & Block-makers and production workers & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & \hyperref[fig:blockyard-instructions-detail]{\textcolor{LCDeep}{Figs.~\ref*{fig:blockyard-instructions-detail}}}, \hyperref[fig:blockyard-checklist-detail]{\textcolor{LCDeep}{\ref*{fig:blockyard-checklist-detail}}} \\ \addlinespace
-\solutionreturn{signs}{Certified-block signage} & Masons and homeowners & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & --- \\ \addlinespace
-\solutionreturn{posters}{Educational materials} & Homeowners and masons & \hyperref[tab:demand-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:demand-quality-hypotheses}}} & \hyperref[fig:quality-poster-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:quality-poster-detail}}} \\ \addlinespace
-\solutionreturn{mason}{Mason Day} & Masons & \hyperref[tab:mason-day-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:mason-day-hypotheses}}} & --- \\ \addlinespace
-\solutionreturn{ambassadors}{Quality ambassadors} & Homeowners and masons & \hyperref[tab:demand-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:demand-quality-hypotheses}}} & --- \\ \addlinespace
+\solutionreturn{cert}{Certification support} & Block-makers / yard owners & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & --- \\
+\solutionreturn{guides}{Production instructions} & Block-makers and production workers & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & \hyperref[fig:blockyard-instructions-detail]{\textcolor{LCDeep}{Figs.~\ref*{fig:blockyard-instructions-detail}}}, \hyperref[fig:blockyard-checklist-detail]{\textcolor{LCDeep}{\ref*{fig:blockyard-checklist-detail}}} \\
+\solutionreturn{signs}{Certified-block signage} & Masons and homeowners & \hyperref[tab:produce-verify-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:produce-verify-quality-hypotheses}}} & --- \\
+\solutionreturn{posters}{Educational materials} & Homeowners and masons & \hyperref[tab:demand-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:demand-quality-hypotheses}}} & \hyperref[fig:quality-poster-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:quality-poster-detail}}} \\
+\solutionreturn{mason}{Mason Day} & Masons & \hyperref[tab:mason-day-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:mason-day-hypotheses}}} & --- \\
+\solutionreturn{ambassadors}{Quality ambassadors} & Homeowners and masons & \hyperref[tab:demand-quality-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:demand-quality-hypotheses}}} & --- \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{\textcolor{ObjTwo}{Objective 2: Build awareness and encourage trial of \LCThree{}}}}\\\midrule
-\solutionreturn{elsie}{Elsie} & Retailers, block-makers, masons and homeowners & \hyperref[tab:elsie-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:elsie-hypotheses}}} & \hyperref[fig:elsie-moodboard-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:elsie-moodboard-detail}}} \\ \addlinespace
-\solutionreturn{packaging}{Cement packaging} & Retailers and block-makers & \hyperref[tab:packaging-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:packaging-hypotheses}}} & \hyperref[fig:LC3 educational packaging-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:LC3 educational packaging-detail}}} \\ \addlinespace
-\solutionreturn{billboards}{Billboards} & Prospective homeowners (other audiences to be tested) & \hyperref[tab:billboard-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:billboard-hypotheses}}} & \hyperref[fig:Billboard campaign-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Billboard campaign-detail}}} \\ \addlinespace
-\solutionreturn{landmark}{Community competition} & Communities, block-makers and masons & \hyperref[tab:landmark-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:landmark-hypotheses}}} & \hyperref[fig:Community landmark competition-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Community landmark competition-detail}}} \\ \addlinespace
-\solutionreturn{culture}{Cultural events} & Prospective homeowners, including the diaspora & \hyperref[tab:cultural-event-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:cultural-event-hypotheses}}} & \hyperref[fig:Cultural-event activation-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Cultural-event activation-detail}}} \\ \addlinespace
-\solutionreturn{ticket}{Golden Ticket campaign} & Block-makers who have not yet bought \LCThree{} & \hyperref[tab:golden-ticket-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:golden-ticket-hypotheses}}} & \hyperref[fig:golden-ticket-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:golden-ticket-detail}}} \\ \addlinespace
+\solutionreturn{elsie}{Elsie} & Retailers, block-makers, masons and homeowners & \hyperref[tab:elsie-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:elsie-hypotheses}}} & \hyperref[fig:elsie-moodboard-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:elsie-moodboard-detail}}} \\
+\solutionreturn{packaging}{Cement packaging} & Retailers and block-makers & \hyperref[tab:packaging-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:packaging-hypotheses}}} & \hyperref[fig:LC3 educational packaging-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:LC3 educational packaging-detail}}} \\
+\solutionreturn{billboards}{Billboards} & Prospective homeowners (other audiences to be tested) & \hyperref[tab:billboard-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:billboard-hypotheses}}} & \hyperref[fig:Billboard campaign-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Billboard campaign-detail}}} \\
+\solutionreturn{landmark}{Community competition} & Communities, block-makers and masons & \hyperref[tab:landmark-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:landmark-hypotheses}}} & \hyperref[fig:Community landmark competition-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Community landmark competition-detail}}} \\
+\solutionreturn{culture}{Cultural events} & Prospective homeowners, including the diaspora & \hyperref[tab:cultural-event-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:cultural-event-hypotheses}}} & \hyperref[fig:Cultural-event activation-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:Cultural-event activation-detail}}} \\
+\solutionreturn{ticket}{Golden Ticket campaign} & Block-makers who have not yet bought \LCThree{} & \hyperref[tab:golden-ticket-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:golden-ticket-hypotheses}}} & \hyperref[fig:golden-ticket-detail]{\textcolor{LCDeep}{Fig.~\ref*{fig:golden-ticket-detail}}} \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{\textcolor{ObjThreeInk}{Objective 3: Encourage repeat purchases of \LCThree{}}}}\\\midrule
 \solutionreturn{loyalty}{Producer-led loyalty programme} & Block-makers making repeat \LCThree{} purchases & \hyperref[tab:loyalty-hypotheses]{\textcolor{LCDeep}{Table~\ref*{tab:loyalty-hypotheses}}} & \hyperref[fig:loyalty-app-detail]{\textcolor{LCDeep}{Figs.~\ref*{fig:loyalty-app-detail}}}, \hyperref[fig:loyalty-stamp-card-detail]{\textcolor{LCDeep}{\ref*{fig:loyalty-stamp-card-detail}}} \\
@@ -199,7 +150,6 @@ The reported preference for the 42.5 strength class does not establish that a lo
 \objectivecontext{1}\section{Objective 1: Create a market for quality blocks}
 \label{app:quality-blocks}
 
-\objectivecontents{1}
 
 \subsection{Development conditions and potential partners}
 \label{app:quality-blocks-conditions}
@@ -431,7 +381,6 @@ Cement producers could coordinate the event and recruit participants with a maso
 \label{app:lc3-awareness}
 \appbacklinks{app:lc3-awareness}
 
-\objectivecontents{2}
 
 \subsection{Development conditions and potential partners}
 \label{app:lc3-awareness-conditions}
@@ -1148,7 +1097,6 @@ Further development would largely depend on producers’ willingness to support 
 \label{app:repeat-purchases}
 \appbacklinks{app:repeat-purchases}
 
-\objectivecontents{3}
 
 \subsection{Development conditions and potential partners}
 \label{app:repeat-purchases-conditions}
