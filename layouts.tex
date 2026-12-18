@@ -192,13 +192,20 @@
 % Results: solution boxes take a light tint of the current objective, with
 % the side stripe in the full objective colour. The OUR SOLUTION
 % label and lightbulb stay in the same yellow (Highlight) everywhere.
+% "OUR SOLUTION" label: a small yellow pill with dark text, readable on
+% every objective tint while keeping the report yellow. It takes up exactly
+% the space of the old label, so page layout does not change.
+\newcommand{\solutionlabel}{%
+  {\setlength{\fboxsep}{1.6pt}%
+   \leavevmode\rlap{\smash{\hspace{-\fboxsep}\colorbox{Highlight}{\color{Ink}\scriptsize\bfseries\,\solutionbulbdark\enspace OUR SOLUTION\,}}}%
+   \phantom{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}}}
 \NewDocumentEnvironment{solutionbox}{m}{%
   \setapprefwhere{#1}%
   \Needspace{10\baselineskip}%
   \begin{tcolorbox}[
     reportbox,breakable,colback=Objective!13!white,
     borderline west={3pt}{0pt}{Objective}]
-  \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
+  \solutionlabel\par
   \smallskip
   \textcolor{Ink}{\Large\bfseries #1}\par
   \smallskip\color{Ink}
@@ -221,7 +228,7 @@
   \begin{tcolorbox}[
     reportbox,unbreakable,colback=Objective!13!white,
     borderline west={3pt}{0pt}{Objective}]
-  \textcolor{Highlight}{\scriptsize\bfseries\solutionbulb\enspace OUR SOLUTION}\par
+  \solutionlabel\par
   \smallskip
   \textcolor{Ink}{\large\bfseries #1}\par
   \smallskip\color{Ink}#2
@@ -348,5 +355,17 @@
       -- (.4,.15);
     \draw[Highlight,line width=.65pt] (0,-.05)--(.4,-.05);
     \draw[Highlight,line width=.65pt] (.05,-.25)--(.35,-.25);
+  }%
+}
+% Dark-outline variant of the bulb, for use on the yellow label.
+\newcommand{\solutionbulbdark}{%
+  \tikz[baseline=-.5ex,scale=.16]{%
+    \draw[Ink,line width=.65pt]
+      (0,.15) -- (0,.35)
+      .. controls (-.85,1.05) and (-.6,1.9) .. (.2,1.9)
+      .. controls (1,1.9) and (1.25,1.05) .. (.4,.35)
+      -- (.4,.15);
+    \draw[Ink,line width=.65pt] (0,-.05)--(.4,-.05);
+    \draw[Ink,line width=.65pt] (.05,-.25)--(.35,-.25);
   }%
 }
