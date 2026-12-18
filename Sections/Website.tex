@@ -1,51 +1,58 @@
-% Insert after Chapter 8. Requires graphicx, xcolor and caption.
-% Keep the figures/ directory alongside the report's main .tex file,
-% or adjust image paths below. No manual section numbering is needed.
+% Website section. Requires graphicx, xcolor, caption, tcolorbox, qrcode and \websiteurl (main.tex).
 \section{An interactive website designed for CWSC and Swisscontact}
 \label{sec:implementation-website}
 
 \begin{tcolorbox}[reportbox,colback=LCPale,borderline west={2pt}{0pt}{LCDeep}]
 \begin{minipage}[c]{0.78\linewidth}
 \textcolor{LCDeep}{\bfseries\small OPEN THE WEBSITE}\par\smallskip
-Click \websitelink{\nolinkurl{daphnevryghem.github.io/Final-TP-Report}} to open the prototype in your browser, or scan the code with a phone. To enter the Project Hub, select \textit{Partner login} and use your first name and organisation (Swisscontact, CWSC or E4S). This demonstration login simulates access and does not protect data.
+Click \websitelink{\nolinkurl{daphnevryghem.github.io/Final-TP-Report}} to open the prototype in your browser, or scan the code with a phone. To enter the Project Hub, select \textit{Partner login} and use your first name and organisation (Swisscontact, CWSC or E4S).
 \end{minipage}\hfill
 \begin{minipage}[c]{0.18\linewidth}
 \raggedleft\href{\websiteurl}{\qrcode[height=2.1cm]{\websiteurl}}
 \end{minipage}
 \end{tcolorbox}
 
-\subsection{Purpose}
-Given the early stage of \LCThree{} market development in Ghana, the relevance of the proposed interventions is likely to evolve as new evidence becomes available. Developed in collaboration with CWSC and Swisscontact, and extended in response to their feedback, the website serves two purposes, reflected in two separate spaces (Figure~\ref{fig:website-entry}).
-
-\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
-    \item \textbf{An implementation tool for project partners.} The \textit{Project Hub} translates the framework and research priorities into a workspace that CWSC, Swisscontact and their partners can continue to use beyond this report. It brings together the creative concepts, their underlying hypotheses and implementation conditions to support decisions on which interventions to pursue, adapt or discard.
-    \item \textbf{A local knowledge portal for \LCThree{} in Ghana.} As requested by Swisscontact, the public platform \textit{\LCThree{} Ghana} offers market actors a single, Ghana-specific point of entry to information on \LCThree{}. It addresses homeowners, block-makers and builders, but also investors and development partners whose support would be needed to take promising interventions to scale.
-\end{itemize}
-
-\subsection{Accessing and navigating the website}
-The landing page introduces \LCThree{}, its potential benefits and why Ghana is a relevant starting point for lower-carbon construction. At the bottom of the page, users choose between the two spaces (Figure~\ref{fig:website-entry}). Select \textit{Enter \LCThree{} Ghana} for the public knowledge portal, or \textit{Partner login} to work with the proposed interventions in the Project Hub. Both spaces can also be reached at any time from the header.
+The relevance of the proposed interventions is likely to evolve as evidence becomes available. Developed with CWSC and Swisscontact and extended in response to their feedback, the website turns this report into a tool that partners can keep using. It combines two spaces in one platform (Figure~\ref{fig:website-entry}): a partner workspace to implement the interventions, and a public knowledge portal on \LCThree{} in Ghana.
 
 \begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.49\linewidth}
         \centering
         \includegraphics[width=\linewidth]{Sections/Images/website_landing.png}
-        \par\smallskip\small (a) Discover the \LCThree{} opportunity.
+        \par\smallskip\small (a) Landing page.
     \end{minipage}\hfill
     \begin{minipage}[t]{0.49\linewidth}
         \centering
         \includegraphics[width=\linewidth]{Sections/Images/website_portals.png}
-        \par\smallskip\small (b) Choose the public platform or the Project Hub.
+        \par\smallskip\small (b) Choice between the two spaces.
     \end{minipage}
     \caption{Website entry points.}
     \label{fig:website-entry}
 \end{figure}
 
-\subsection{A local knowledge portal for \LCThree{} in Ghana}
-\label{sec:website-portal}
-Swisscontact emphasised the need for a local platform where actors in Ghana's construction market can find reliable information on \LCThree{}. The public platform therefore groups its content by audience: homeowners and self-builders; builders, masons and architects; block-makers; cement producers and retailers; investors and development partners; and government, research and training institutions (Figure~\ref{fig:website-portal}a). Each audience page leads to the resources most relevant to it, such as an explanation of the material, guidance on hollow blocks, an overview of \LCThree{} producers in Ghana and a CO\textsubscript{2} calculator. A \textit{Community} page brings together industry news, project updates and, once available, reviewed evidence from block-maker trials.
+\subsection{Project Hub: from ideas to action}
+\label{sec:website-hub}
+The Project Hub helps CWSC and Swisscontact decide which interventions to pursue, adapt or discard. It is organised in three steps (Figure~\ref{fig:website-hub}a). \textit{Understand} presents the framework, the thirteen creative concepts and the stakeholder map. \textit{Test} provides research questions, methods and a message-testing tool. \textit{Decide} leads to the Decision Lab (Figure~\ref{fig:website-hub}b), where partners track research progress per objective, organise shared research on a board so that one study can inform several concepts, and position interventions in a prioritisation matrix. Findings can be exported to share with colleagues.
 
-\textbf{Involving investors and development partners.} A dedicated page sets out why supporting \LCThree{} in Ghana could matter now (Figure~\ref{fig:website-portal}b). It combines the scale of housing demand with the fact that \LCThree{} cements are already produced locally, and identifies where support could make a difference: funding block-maker trials and the publication of their results, connecting \LCThree{} to training, housing and finance programmes, and engaging the relevant ministries. Sections on project economics, funding opportunities and impact reporting are prepared to be filled as validated evidence becomes available. The portal could thereby help mobilise the resources that several of the proposed interventions would require.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Sections/Images/website_hub.png}
+        \par\smallskip\small (a) Understand, Test, Decide.
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Sections/Images/website_decision_lab.png}
+        \par\smallskip\small (b) Decision Lab.
+    \end{minipage}
+    \caption{The Project Hub (partner workspace).}
+    \label{fig:website-hub}
+\end{figure}
+
+\subsection{LC\textsuperscript{3} Ghana: a local knowledge portal}
+\label{sec:website-portal}
+As requested by Swisscontact, the public platform gives actors in Ghana's construction market one local point of entry to information on \LCThree{}. Content is grouped by audience, from homeowners and block-makers to cement producers and policymakers (Figure~\ref{fig:website-portal}a), and includes a CO\textsubscript{2} calculator, a producer overview and a Community page for news and published trial results. A dedicated page for \textbf{investors and development partners} (Figure~\ref{fig:website-portal}b) shows why \LCThree{} in Ghana deserves support now and where funding could make a difference: block-maker trials, links to training, housing and finance programmes, and dialogue with ministries.
 
 \begin{figure}[H]
     \centering
@@ -63,86 +70,24 @@ Swisscontact emphasised the need for a local platform where actors in Ghana's co
     \label{fig:website-portal}
 \end{figure}
 
-\subsection{A membership platform: the \LCThree{} Members' Club}
+\subsection{LC\textsuperscript{3} Members' Club: a membership platform}
 \label{sec:website-members}
-Following feedback from the project partners, the portal also outlines a membership platform for block-makers, the \LCThree{} Members' Club (Figure~\ref{fig:website-members}). It would give block-makers who use \LCThree{} and commit to reliable production a shared identity and a lasting channel for engagement, offering three types of value: \textit{recognition} towards customers, \textit{practical support} through production guidance, training and peer exchange, and \textit{member benefits} such as loyalty rewards or events where producers and partners choose to offer them. Participation would be possible at two levels: an open \LCThree{} community for anyone interested, with updates, events and a WhatsApp group, and a recognised-producer tier for block-makers who meet clear, independently checked requirements, giving them visibility in the producer directory and priority access to training.
-
-The Members' Club could connect several concepts in this report, notably the producer-led loyalty programme (Objective~3), production instructions and educational materials (Objective~1) and certification support for credible quality signals. Because using \LCThree{} alone does not guarantee block quality, recognition would depend on independent checks rather than on membership itself. Ownership, eligibility rules, moderation and data protection would need to be agreed with partners before launch.
+Following feedback from the project partners, the portal also introduces a membership platform for block-makers (Figure~\ref{fig:website-members}). Members would gain recognition towards customers, practical support through guidance, training and peer exchange, and benefits such as loyalty rewards. An open community tier is available to anyone interested; a recognised-producer tier is reserved for yards that meet independently checked requirements. The club thereby connects the loyalty programme (Objective~3) with the quality concepts (Objective~1), while recognition depends on independent checks rather than membership alone.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{Sections/Images/website_members.png}
+    \includegraphics[width=0.72\linewidth]{Sections/Images/website_members.png}
     \caption{Concept page for the \LCThree{} Members' Club (illustrative; no membership service is operating).}
     \label{fig:website-members}
 \end{figure}
 
-\subsection{Using the Project Hub}
-After logging in, the Project Hub guides partners through three steps: \textit{Understand} the strategy, concepts and stakeholders; \textit{Test} the ideas with market actors; and \textit{Decide} which interventions to take forward. Start with the function that corresponds to the task at hand. The tools can be revisited as the project progresses.
+\begin{insightbox}[What the website offers partners]
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=0pt]
+    \item[\textcolor{LCDeep}{\checkmark}] A shared workspace to test, prioritise and implement the proposed interventions.
+    \item[\textcolor{LCDeep}{\checkmark}] A Ghana-specific knowledge portal on \LCThree{}, as requested by Swisscontact.
+    \item[\textcolor{LCDeep}{\checkmark}] A clear entry point for investors and development partners.
+    \item[\textcolor{LCDeep}{\checkmark}] A membership platform that can grow a community of committed block-makers.
+\end{itemize}
+\end{insightbox}
 
-\noindent\begin{minipage}[t]{0.49\linewidth}
-    \vspace{0pt}
-    \includegraphics[width=\linewidth]{Sections/Images/website_hub.png}
-    \captionof{figure}{Navigation within the Project Hub.}
-    \label{fig:website-hub}
-    \smallskip
-    \includegraphics[width=\linewidth]{Sections/Images/website_idea_tabs.png}
-    \captionof{figure}{Tabs on an individual intervention page.}
-    \label{fig:website-idea-tabs}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-    \vspace{0pt}\small
-    \textbf{Framework and Ideas.} Explore the strategy or select a concept. Open \textit{The idea} for its rationale, \textit{Test it} for hypotheses, \textit{Make it happen} for evidence-dependent actions, planning steps and indicative costs, and \textit{Experience it} for a demonstration.\\[3pt]
-    \textbf{Research.} Browse testing methods, KPIs and proposed leads, or export the hypothesis matrix.\\[3pt]
-    \textbf{Stakeholders.} Review potential partner roles.\\[3pt]
-    \textbf{Decision Lab.} Coordinate research and compare interventions (see Section~\ref{sec:website-decision-lab}).
-\end{minipage}
-
-
-\subsection{Using the Decision Lab}
-\label{sec:website-decision-lab}
-The Decision Lab connects the shared research priorities identified in the preceding chapter to individual intervention decisions. Use its three main views according to the task at hand.
-
-\begin{center}
-\includegraphics[width=\linewidth]{Sections/Images/website_decision_tabs.png}
-\end{center}
-\vspace{-0.7em}
-
-\noindent\begin{minipage}[t]{0.49\linewidth}
-    \vspace{0pt}
-    \includegraphics[width=\linewidth]{Sections/Images//website_progress.png}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-    \vspace{0pt}\small
-    \textbf{1. Intervention overview.} Select a hypothesis to review its test method, KPI and proposed lead. Record the findings and mark the hypothesis as supported, partially supported, not supported or not tested. Research progress measures hypotheses assessed, not intervention effectiveness.
-\end{minipage}
-
-\medskip\noindent\textcolor{black!25}{\rule{\linewidth}{0.4pt}}\par\medskip
-
-\noindent\begin{minipage}[t]{0.49\linewidth}
-    \vspace{0pt}
-    \includegraphics[width=\linewidth]{Sections/Images/website_board.png}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-    \vspace{0pt}\small
-    \textbf{2. Research board.} Select a proposed research package to agree a responsible partner, record findings and review its linked hypotheses. Move activities between \textit{To conduct}, \textit{In progress} and \textit{Findings available}. This enables one research activity to inform multiple interventions.
-\end{minipage}
-
-\medskip\noindent\textcolor{black!25}{\rule{\linewidth}{0.4pt}}\par\medskip
-
-\noindent\begin{minipage}[t]{0.49\linewidth}
-    \vspace{0pt}
-    \includegraphics[width=\linewidth]{Sections/Images/website_matrix.png}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-    \vspace{0pt}\small
-    \textbf{3. Prioritisation matrix.} Position interventions according to their expected contribution to sustained \LCThree{} uptake and ease of implementation. Record the reasoning behind each position. Under \textit{Additional decision tools}, assess requirements, research priorities and pilot readiness before committing resources.
-\end{minipage}
-\begingroup
-\captionof{figure}{Decision Lab views (extracts from the prototype before research findings have been entered).}
-\label{fig:website-decision-lab}
-\endgroup
-
-\subsection{An evolving implementation tool}
-For example, a shared study of homeowners' purchasing preferences could establish whether local cement production is a meaningful purchasing criterion. Record the findings in the research board and assess the related hypotheses for Elsie, educational packaging and billboard messaging individually. Use the findings to adapt the concepts and revisit their priority in the matrix. Implementation remains subject to sufficient evidence, resources and relevant partner approvals.
-
-\smallskip\noindent\textbf{Saving and sharing results.} The prototype is available online at \websitelink{\nolinkurl{daphnevryghem.github.io/Final-TP-Report}}, but it stores entries locally in each user's browser rather than in a shared online database. A shared data system, a secure login and an agreed owner, for example Swisscontact or a local partner, would be required before the hub could coordinate work across users and the public portal could operate as a live service.
+\noindent\textbf{From prototype to live service.} The prototype stores entries locally in each user's browser. A shared database, a secure login and an agreed owner, such as Swisscontact or a local partner, would be required to operate it as a live service.
